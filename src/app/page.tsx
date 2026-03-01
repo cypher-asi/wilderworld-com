@@ -42,6 +42,9 @@ export default function Home() {
             <p>
               <span className={styles.label}>Category:</span> {drop.category}
             </p>
+            <button type="button" className={styles.buyNowButton}>
+              BUY NOW
+            </button>
           </div>
         </section>
       </div>
