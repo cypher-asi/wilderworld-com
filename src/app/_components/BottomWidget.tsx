@@ -36,49 +36,52 @@ export function BottomWidget({ collapsed, onToggle }: BottomWidgetProps) {
   const hiddenClass = collapsed ? styles.iconBtnHidden : '';
 
   return (
-    <div className={`${styles.widget} ${collapsed ? styles.widgetCollapsed : ''}`}>
-      <button
-        className={styles.toggleBtn}
-        onClick={onToggle}
-        aria-label={collapsed ? 'Expand side menu' : 'Collapse side menu'}
-      >
-        <ChevronLeft
-          size={14}
-          className={`${styles.toggleIcon} ${collapsed ? styles.toggleIconCollapsed : ''}`}
-        />
-      </button>
-      <Link
-        href="/docs"
-        className={`${styles.iconBtn} ${hiddenClass}`}
-        aria-label="Docs"
-      >
-        <FileText size={13} />
-      </Link>
-      <a
-        href="https://github.com/cypher-asi"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${styles.iconBtn} ${hiddenClass}`}
-        aria-label="GitHub"
-      >
-        <GithubIcon />
-      </a>
-      <a
-        href="https://x.com/wilderworld"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${styles.iconBtn} ${hiddenClass}`}
-        aria-label="@wilderworld"
-      >
-        <XIcon />
-      </a>
-      <button
-        className={`${styles.iconBtn} ${hiddenClass}`}
-        onClick={toggleTheme}
-        aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
-      >
-        {resolvedTheme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
-      </button>
+    <div className={styles.widgetWrap}>
+      <div className={`${styles.widget} ${collapsed ? styles.widgetCollapsed : ''}`}>
+        <button
+          className={styles.toggleBtn}
+          onClick={onToggle}
+          aria-label={collapsed ? 'Expand side menu' : 'Collapse side menu'}
+        >
+          <ChevronLeft
+            size={14}
+            className={`${styles.toggleIcon} ${collapsed ? styles.toggleIconCollapsed : ''}`}
+          />
+        </button>
+        <Link
+          href="/docs"
+          className={`${styles.iconBtn} ${hiddenClass}`}
+          aria-label="Docs"
+        >
+          <FileText size={13} />
+        </Link>
+        <a
+          href="https://github.com/cypher-asi"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.iconBtn} ${hiddenClass}`}
+          aria-label="GitHub"
+        >
+          <GithubIcon />
+        </a>
+        <a
+          href="https://x.com/wilderworld"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.iconBtn} ${hiddenClass}`}
+          aria-label="@wilderworld"
+        >
+          <XIcon />
+        </a>
+        <button
+          className={`${styles.iconBtn} ${hiddenClass}`}
+          onClick={toggleTheme}
+          aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          {resolvedTheme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+        </button>
+      </div>
+      <div className={styles.projectLabel}>A CYPHER PROJECT</div>
     </div>
   );
 }

@@ -23,35 +23,35 @@ interface NavSection {
 }
 
 const sections: NavSection[] = [
-  { id: 'drops', label: 'Drops', href: '/drops' },
-  { id: 'packs', label: 'Packs', href: '/packs' },
-  { id: 'collections', label: 'Collections', href: '/collections' },
+  { id: 'drops', label: 'DROPS', href: '/drops' },
+  { id: 'packs', label: 'PACKS', href: '/packs' },
+  { id: 'collections', label: 'COLLECTIONS', href: '/collections' },
   {
     id: 'wilder-world',
-    label: 'Wilder World',
+    label: 'WILDER WORLD',
     subItems: [
-      { id: 'wilder-world-game', label: 'Game', href: '/game' },
-      { id: 'wilder-world-city-of-wiami', label: 'City of Wiami', href: '/city-of-wiami' },
-      { id: 'wilder-world-characters', label: 'Characters', href: '/characters' },
-      { id: 'wilder-world-art', label: 'Art', href: '/art' },
+      { id: 'wilder-world-game', label: 'GAME', href: '/game' },
+      { id: 'wilder-world-city-of-wiami', label: 'CITY OF WIAMI', href: '/city-of-wiami' },
+      { id: 'wilder-world-characters', label: 'CHARACTERS', href: '/characters' },
+      { id: 'wilder-world-art', label: 'ART', href: '/art' },
     ],
   },
   {
     id: 'project',
-    label: 'Project',
+    label: 'PROJECT',
     subItems: [
-      { id: 'project-vision-paper', label: 'Vision Paper', href: '/vision-paper' },
-      { id: 'project-wiki', label: 'Wiki', href: '/wiki' },
-      { id: 'project-legal', label: 'Legal', href: '/legal' },
+      { id: 'project-vision-paper', label: 'VISION PAPER', href: '/vision-paper' },
+      { id: 'project-wiki', label: 'WIKI', href: '/wiki' },
+      { id: 'project-legal', label: 'LEGAL', href: '/legal' },
     ],
   },
   {
     id: 'exchanges',
-    label: 'Exchanges',
+    label: 'TOKEN',
     subItems: [
-      { id: 'exchange-uniswap', label: 'Uniswap', href: '/uniswap' },
-      { id: 'exchange-gate', label: 'Gate', href: '/gate' },
-      { id: 'exchange-kucoin', label: 'Kucoin', href: '/kucoin' },
+      { id: 'exchange-uniswap', label: 'UNISWAP', href: '/uniswap' },
+      { id: 'exchange-gate', label: 'GATE', href: '/gate' },
+      { id: 'exchange-kucoin', label: 'KUCOIN', href: '/kucoin' },
     ],
   },
   { id: 'news', label: 'NEWS', href: '/news' },
@@ -169,12 +169,12 @@ export function Nav() {
       <Topbar
         title={
           <Link href="/" className={styles.titleLink}>
-            Wilder World
+            WILDER WORLD
           </Link>
         }
         className={styles.siteTopbar}
         actions={
-          <Link href="/" className={styles.topRightLogoLink} aria-label="Wilder World">
+          <Link href="/" className={styles.topLeftLogoLink} aria-label="Wilder World">
             <Image
               src="/wilderworld-logo.png"
               alt="Wilder World logo"

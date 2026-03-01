@@ -47,13 +47,17 @@
   --corner-color: var(--color-inverse-muted);
 }
 
-.topRightLogoLink {
+.topLeftLogoLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 42px;
   height: 42px;
   text-decoration: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 110;
 }
 
 .topRightLogo {
@@ -93,6 +97,12 @@
 .titleLink {
   text-decoration: none;
   color: inherit;
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+  text-align: center;
 }
 
 /* ============================================================================
