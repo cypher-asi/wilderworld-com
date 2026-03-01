@@ -1,15 +1,38 @@
+ 'use client';
+
+import { useEffect, useState } from 'react';
 import { Headline } from './_components/Headline';
 import styles from './page.module.css';
 
+const SIMULATED_COUNTDOWN_SECONDS = 3 * 24 * 60 * 60 + 4 * 60 * 60 + 12 * 60 + 30;
+
+function formatCountdown(totalSeconds: number) {
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return [days, hours, minutes, seconds].map((value) => String(value).padStart(2, '0')).join(':');
+}
+
 export default function Home() {
+  const [remainingSeconds, setRemainingSeconds] = useState(SIMULATED_COUNTDOWN_SECONDS);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setRemainingSeconds((current) => (current <= 1 ? SIMULATED_COUNTDOWN_SECONDS : current - 1));
+    }, 1000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   const drop = {
     videoSrc: '/drops/drop-2027844271118733489.mp4',
-    countdown: 'TBD',
-    itemsRemaining: 'TBD',
-    priceUsd: '$0.00',
-    priceWild: '0 WILD',
+    countdown: formatCountdown(remainingSeconds),
+    itemsLeft: '44 items left',
+    itemName: 'Item Name',
+    priceUsd: '$7.50',
     description: 'Drop details coming soon.',
-    category: 'General',
   };
 
   return (
@@ -27,23 +50,16 @@ export default function Home() {
             preload="metadata"
           />
           <div className={styles.dropMeta}>
-            <p>
-              <span className={styles.label}>Countdown:</span> {drop.countdown}
-            </p>
-            <p>
-              <span className={styles.label}>Items Remaining:</span> {drop.itemsRemaining}
-            </p>
-            <p>
-              <span className={styles.label}>Price:</span> {drop.priceUsd} / {drop.priceWild}
-            </p>
-            <p>
-              <span className={styles.label}>Description:</span> {drop.description}
-            </p>
-            <p>
-              <span className={styles.label}>Category:</span> {drop.category}
-            </p>
+            <div className={styles.countdownRow}>
+              <p className={styles.countdownValue}>{drop.countdown}</p>
+              <span className={styles.itemsLeft}>{drop.itemsLeft}</span>
+            </div>
+            <p className={styles.itemName}>{drop.itemName}</p>
+            <div className={styles.itemDescription}>{drop.description}</div>
+          </div>
+          <div className={styles.buyNowWrap}>
             <button type="button" className={styles.buyNowButton}>
-              BUY NOW
+              BUY NOW FOR <span className={styles.buyNowPrice}>{drop.priceUsd}</span>
             </button>
           </div>
         </section>
