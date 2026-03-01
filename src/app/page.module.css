@@ -27,12 +27,12 @@
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  color: var(--color-text-primary, #fff);
+  color: var(--color-text-primary);
   text-align: center;
 }
 
 .headlineMuted {
-  color: #969696;
+  color: var(--color-text-secondary);
 }
 
 .fadeIn {
