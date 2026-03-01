@@ -23,12 +23,19 @@ interface NavSection {
 }
 
 const sections: NavSection[] = [
-  { id: 'drops', label: 'DROPS', href: '/drops' },
-  { id: 'packs', label: 'PACKS', href: '/packs' },
-  { id: 'market', label: 'MARKET', href: '/market' },
+  {
+    id: 'economy',
+    label: 'SHOP',
+    subItems: [
+      { id: 'economy-drops', label: 'DROPS', href: '/drops' },
+      { id: 'economy-packs', label: 'PACKS', href: '/packs' },
+      { id: 'economy-mining', label: 'MINING', href: '/mining' },
+      { id: 'economy-trade', label: 'TRADE', href: '/trade' },
+    ],
+  },
   {
     id: 'collections',
-    label: 'COLLECTIONS',
+    label: 'COLLECT',
     subItems: [
       { id: 'collections-wilder-wheels', label: 'WILDER WHEELS', href: '/collections/wilder-wheels' },
       { id: 'collections-wilder-kicks', label: 'WILDER KICKS', href: '/collections/wilder-kicks' },
@@ -41,18 +48,20 @@ const sections: NavSection[] = [
     ],
   },
   {
-    id: 'wilder-world',
-    label: 'WILDER WORLD',
+    id: 'play',
+    label: 'PLAY',
     subItems: [
       { id: 'wilder-world-game', label: 'GAME', href: '/game' },
       { id: 'wilder-world-city-of-wiami', label: 'CITY OF WIAMI', href: '/city-of-wiami' },
       { id: 'wilder-world-characters', label: 'CHARACTERS', href: '/characters' },
       { id: 'wilder-world-art', label: 'ART', href: '/art' },
+      { id: 'wilder-web-wilder-web', label: 'WILDER WEB', href: '/wilder-web' },
+      { id: 'wilder-web-wilder-mobile', label: 'WILDER MOBILE', href: '/wilder-mobile' },
     ],
   },
   {
     id: 'project',
-    label: 'PROJECT',
+    label: 'LEARN',
     subItems: [
       { id: 'project-vision-paper', label: 'VISION PAPER', href: '/vision-paper' },
       { id: 'project-wiki', label: 'WIKI', href: '/wiki' },
@@ -61,7 +70,7 @@ const sections: NavSection[] = [
   },
   {
     id: 'exchanges',
-    label: 'TOKEN',
+    label: 'WILD',
     subItems: [
       { id: 'exchange-uniswap', label: 'UNISWAP', href: '/uniswap' },
       { id: 'exchange-gate', label: 'GATE', href: '/gate' },
