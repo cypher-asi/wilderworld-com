@@ -81,7 +81,15 @@ export function BottomWidget({ collapsed, onToggle }: BottomWidgetProps) {
           {resolvedTheme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
         </button>
       </div>
-      <div className={styles.projectLabel}>A CYPHER PROJECT</div>
+      <a
+        href="https://cypher.net"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.projectLabel}
+        aria-label="Visit cypher.net"
+      >
+        A CYPHER PROJECT
+      </a>
     </div>
   );
 }
