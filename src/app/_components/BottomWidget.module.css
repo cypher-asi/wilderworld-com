@@ -98,7 +98,6 @@
   padding: 0;
   z-index: 101;
   color: var(--color-text-secondary);
-  border: 1px solid var(--color-overlay-medium);
   background: transparent;
   cursor: pointer;
   text-decoration: none;
@@ -109,12 +108,10 @@
   line-height: 1;
   transition:
     color 200ms ease,
-    border-color 200ms ease,
     background 200ms ease;
 }
 
 .projectLabel:hover {
   color: var(--color-text-primary);
-  border-color: var(--color-selection);
   background: var(--color-overlay-subtle);
 }
