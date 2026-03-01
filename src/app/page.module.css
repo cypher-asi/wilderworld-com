@@ -93,6 +93,10 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease;
 }
 
 .buyNowLabel {
@@ -107,5 +111,7 @@
 }
 
 .buyNowButton:hover {
-  filter: brightness(1.05);
+  color: var(--color-text-primary);
+  border-color: var(--color-selection);
+  background: var(--color-overlay-subtle);
 }
