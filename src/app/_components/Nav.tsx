@@ -174,21 +174,16 @@ export function Nav() {
         }
         className={styles.siteTopbar}
         actions={
-          <>
-            <Link href="/" className={styles.topLeftLogoLink} aria-label="Wilder World">
-              <Image
-                src="/wilderworld-logo.png"
-                alt="Wilder World logo"
-                width={42}
-                height={42}
-                className={styles.topRightLogo}
-                priority
-              />
-            </Link>
-            <Link href="/game" className={styles.devButton}>
-              PLAY NOW
-            </Link>
-          </>
+          <Link href="/" className={styles.topRightLogoLink} aria-label="WILDER WORLD">
+            <Image
+              src="/ww-icon.svg"
+              alt="WILDER WORLD"
+              width={34}
+              height={34}
+              className={styles.topRightLogo}
+              priority
+            />
+          </Link>
         }
       />
       <nav className={`${styles.sideNav} ${sideCollapsed ? styles.sideNavCollapsed : ''}`}>

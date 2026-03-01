@@ -47,7 +47,7 @@
   --corner-color: var(--color-inverse-muted);
 }
 
-.topLeftLogoLink {
+.topRightLogoLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -56,15 +56,16 @@
   text-decoration: none;
   position: fixed;
   top: 16px;
-  left: 16px;
+  right: 16px;
   z-index: 110;
 }
 
 .topRightLogo {
   display: block;
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
+  opacity: 0.95;
 }
 
 /* ============================================================================

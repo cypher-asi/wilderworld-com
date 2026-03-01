@@ -82,13 +82,13 @@ export function BottomWidget({ collapsed, onToggle }: BottomWidgetProps) {
         </button>
       </div>
       <a
-        href="https://cypher.net"
+        href="https://wilderworld.com"
         target="_blank"
         rel="noopener noreferrer"
         className={styles.projectLabel}
-        aria-label="Visit cypher.net"
+        aria-label="Visit WILDER WORLD"
       >
-        A CYPHER PROJECT
+        WILDER WORLD
       </a>
     </div>
   );

@@ -17,12 +17,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Cypher',
-  description: 'Cypher ecosystem site—powered by ZUI',
+  title: 'WILDER WORLD',
+  description: 'WILDER WORLD',
   icons: {
-    icon: '/wilderworld-logo.png',
-    shortcut: '/wilderworld-logo.png',
-    apple: '/wilderworld-logo.png',
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+    apple: '/favicon.svg',
   },
 };
 
