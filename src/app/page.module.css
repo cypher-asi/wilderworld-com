@@ -79,7 +79,11 @@
 }
 
 .buyNowButton {
+  position: relative;
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   border: 1px solid var(--color-overlay-medium);
   border-radius: 0;
   padding: 12px 14px;
@@ -91,8 +95,15 @@
   cursor: pointer;
 }
 
+.buyNowLabel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .buyNowPrice {
-  color: var(--color-text-secondary);
+  position: relative;
+  z-index: 1;
 }
 
 .buyNowButton:hover {

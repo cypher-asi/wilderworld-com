@@ -31,8 +31,8 @@ export default function Home() {
     countdown: formatCountdown(remainingSeconds),
     itemsLeft: '44 items left',
     itemName: 'Item Name',
-    priceUsd: '$7.50',
     description: 'Drop details coming soon.',
+    price: '$44',
   };
 
   return (
@@ -59,7 +59,8 @@ export default function Home() {
           </div>
           <div className={styles.buyNowWrap}>
             <button type="button" className={styles.buyNowButton}>
-              BUY NOW FOR <span className={styles.buyNowPrice}>{drop.priceUsd}</span>
+              <span className={styles.buyNowLabel}>BUY NOW</span>
+              <span className={styles.buyNowPrice}>{drop.price}</span>
             </button>
           </div>
         </section>
