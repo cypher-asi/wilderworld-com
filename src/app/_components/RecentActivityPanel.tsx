@@ -41,17 +41,7 @@ export function RecentActivityPanel() {
 
   return (
     <aside className={styles.panel} aria-label="Recent activity">
-      <div className={styles.header}>
-        <p className={styles.heading}>Recent Activity</p>
-        <button
-          type="button"
-          className={styles.hideButton}
-          onClick={() => setIsVisible(false)}
-          aria-label="Hide recent activity panel"
-        >
-          Hide
-        </button>
-      </div>
+      <p className={styles.heading}>Activity</p>
       <ul className={styles.list}>
         {fakeRecentActivity.map((item) => (
           <li key={`${item.username}-${item.timeAgo}`} className={styles.listItem}>
@@ -62,6 +52,16 @@ export function RecentActivityPanel() {
           </li>
         ))}
       </ul>
+      <div className={styles.hideRow}>
+        <button
+          type="button"
+          className={styles.hideButton}
+          onClick={() => setIsVisible(false)}
+          aria-label="Hide recent activity panel"
+        >
+          Hide
+        </button>
+      </div>
     </aside>
   );
 }
