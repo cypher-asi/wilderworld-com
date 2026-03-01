@@ -28,7 +28,7 @@ const sections: NavSection[] = [
   { id: 'collections', label: 'Collections', href: '/collections' },
   {
     id: 'wilder-world',
-    label: 'Wilder World:',
+    label: 'Wilder World',
     subItems: [
       { id: 'wilder-world-game', label: 'Game', href: '/game' },
       { id: 'wilder-world-city-of-wiami', label: 'City of Wiami', href: '/city-of-wiami' },
@@ -38,7 +38,7 @@ const sections: NavSection[] = [
   },
   {
     id: 'project',
-    label: 'Project:',
+    label: 'Project',
     subItems: [
       { id: 'project-vision-paper', label: 'Vision Paper', href: '/vision-paper' },
       { id: 'project-wiki', label: 'Wiki', href: '/wiki' },
@@ -47,7 +47,7 @@ const sections: NavSection[] = [
   },
   {
     id: 'exchanges',
-    label: 'Exchanges:',
+    label: 'Exchanges',
     subItems: [
       { id: 'exchange-uniswap', label: 'Uniswap', href: '/uniswap' },
       { id: 'exchange-gate', label: 'Gate', href: '/gate' },
