@@ -5,7 +5,7 @@
   right: 0;
   z-index: 100;
   backdrop-filter: none;
-  border-bottom: none;
+  border-bottom: none !important;
   background: transparent !important;
   height: auto;
   padding: 16px;
@@ -17,7 +17,7 @@
 
 .devButton {
   --corner-len: 10px;
-  --corner-color: #969696;
+  --corner-color: var(--color-text-secondary);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -25,7 +25,8 @@
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: #f0f0ec;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
   border: none;
   border-radius: 0;
   text-decoration: none;
@@ -43,7 +44,23 @@
 }
 
 .devButton:hover {
-  --corner-color: rgba(255, 255, 255, 0.5);
+  --corner-color: var(--color-inverse-muted);
+}
+
+.topRightLogoLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  text-decoration: none;
+}
+
+.topRightLogo {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
 }
 
 /* ============================================================================
@@ -52,13 +69,25 @@
 
 .sideNav {
   position: fixed;
-  bottom: 24px;
+  bottom: 80px;
   left: 24px;
   z-index: 100;
   display: flex;
   flex-direction: column;
   gap: 2px;
   width: 140px;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition:
+    opacity 250ms ease,
+    transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sideNavCollapsed {
+  opacity: 0;
+  transform: translateX(-16px);
+  pointer-events: none;
 }
 
 .titleLink {
@@ -77,14 +106,14 @@
 
 .sectionLink {
   text-decoration: none;
-  color: #969696;
+  color: var(--color-text-secondary);
 }
 
 .sectionButton {
   padding-inline: 2px;
   font-size: 12.5px;
   min-width: 115px !important;
-  color: #969696 !important;
+  color: var(--color-text-secondary) !important;
   justify-content: flex-start;
 }
 
@@ -99,7 +128,7 @@
   font-weight: 500;
   font-family: inherit;
   letter-spacing: 0.02em;
-  color: #969696;
+  color: var(--color-text-secondary);
   cursor: pointer;
   border-radius: 4px;
   transition:
@@ -108,11 +137,11 @@
 }
 
 .sectionTrigger:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--color-overlay-light);
 }
 
 .sectionTriggerOpen {
-  color: #969696;
+  color: var(--color-text-secondary);
 }
 
 /* ============================================================================
@@ -161,7 +190,7 @@
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.04em;
-  color: #707070;
+  color: var(--color-text-muted);
   text-decoration: none;
   border-radius: 3px;
   transition:
@@ -170,8 +199,8 @@
 }
 
 .subItemLink:hover {
-  color: #969696;
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-secondary);
+  background: var(--color-overlay-subtle);
 }
 
 /* ============================================================================
@@ -179,5 +208,5 @@
    ============================================================================ */
 
 .active {
-  color: #f0f0ec !important;
+  color: var(--color-text-primary) !important;
 }

@@ -19,6 +19,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Cypher',
   description: 'Cypher ecosystem site—powered by ZUI',
+  icons: {
+    icon: '/wilderworld-logo.png',
+    shortcut: '/wilderworld-logo.png',
+    apple: '/wilderworld-logo.png',
+  },
 };
 
 export default function RootLayout({

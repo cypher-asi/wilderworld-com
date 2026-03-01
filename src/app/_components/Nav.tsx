@@ -1,13 +1,12 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Topbar } from '@cypher-asi/zui';
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
-import { TypewriterText } from './TypewriterText';
-import type { TypewriterSegment } from './TypewriterText';
-import { SectionNav } from './SectionNav';
+import { ChevronRight } from 'lucide-react';
+import { BottomWidget } from './BottomWidget';
 import styles from './Nav.module.css';
 
 interface SubItem {
@@ -24,55 +23,38 @@ interface NavSection {
 }
 
 const sections: NavSection[] = [
+  { id: 'drops', label: 'Drops', href: '/drops' },
+  { id: 'packs', label: 'Packs', href: '/packs' },
+  { id: 'collections', label: 'Collections', href: '/collections' },
   {
-    id: 'zero',
-    label: 'ZERO',
+    id: 'wilder-world',
+    label: 'Wilder World:',
     subItems: [
-      { id: 'zero-os', label: 'ZERO OS', href: '/zero' },
-      { id: 'zero-id', label: 'ZERO ID', href: '/zero/id' },
-      { id: 'zero-chat', label: 'ZERO CHAT', href: '/zero/chat' },
-      { id: 'zero-vault', label: 'ZERO VAULT', href: '/zero/vault' },
+      { id: 'wilder-world-game', label: 'Game', href: '/game' },
+      { id: 'wilder-world-city-of-wiami', label: 'City of Wiami', href: '/city-of-wiami' },
+      { id: 'wilder-world-characters', label: 'Characters', href: '/characters' },
+      { id: 'wilder-world-art', label: 'Art', href: '/art' },
     ],
   },
   {
-    id: 'agents',
-    label: 'AGENTS',
+    id: 'project',
+    label: 'Project:',
     subItems: [
-      { id: 'aura-code', label: 'AURA CODE', href: '/agents/aura-code' },
-      { id: 'aura-swarm', label: 'AURA SWARM', href: '/agents/aura-swarm' },
-      { id: 'aura-3d', label: 'AURA 3D', href: '/agents/aura-3d' },
+      { id: 'project-vision-paper', label: 'Vision Paper', href: '/vision-paper' },
+      { id: 'project-wiki', label: 'Wiki', href: '/wiki' },
+      { id: 'project-legal', label: 'Legal', href: '/legal' },
     ],
   },
   {
-    id: 'compute',
-    label: 'COMPUTE',
+    id: 'exchanges',
+    label: 'Exchanges:',
     subItems: [
-      { id: 'machina', label: 'MACHINA', href: '/compute/machina' },
-      { id: 'the-grid', label: 'THE GRID', href: '/compute/the-grid' },
+      { id: 'exchange-uniswap', label: 'Uniswap', href: '/uniswap' },
+      { id: 'exchange-gate', label: 'Gate', href: '/gate' },
+      { id: 'exchange-kucoin', label: 'Kucoin', href: '/kucoin' },
     ],
   },
-  {
-    id: 'simulation',
-    label: 'SIMULATION',
-    subItems: [
-      { id: 'wilder-world', label: 'WILDER WORLD', href: '/simulation/wilder-world' },
-      { id: 'shanty-town', label: 'SHANTY TOWN', href: '/simulation/shanty-town' },
-    ],
-  },
-  {
-    id: 'protocols',
-    label: 'PROTOCOLS',
-    subItems: [
-      { id: 'zero-id', label: 'ZERO ID', href: '/protocols/zero-id' },
-      { id: 'zero-name-service', label: 'ZNS', href: '/protocols/zns' },
-      { id: 'metropolis', label: 'METROPOLIS', href: '/protocols/metropolis' },
-      { id: 'aura-os', label: 'AURA OS', href: '/protocols/aura-os' },
-    ],
-  },
-  { id: 'research', label: 'RESEARCH', href: '/research' },
-  { id: 'updates', label: 'UPDATES', href: '/updates' },
-  { id: 'vision', label: 'VISION', href: '/vision' },
-  { id: 'z', label: 'Z', href: '/z' },
+  { id: 'news', label: 'NEWS', href: '/news' },
 ];
 
 function AccordionSection({
@@ -101,8 +83,6 @@ function AccordionSection({
       </div>
     );
   }
-
-  const activeSubItem = section.subItems!.some((item) => item.href === pathname);
 
   return (
     <div className={styles.section}>
@@ -142,6 +122,7 @@ function AccordionSection({
 export function Nav() {
   const pathname = usePathname();
   const [openSectionId, setOpenSectionId] = useState<string | null>(null);
+  const [sideCollapsed, setSideCollapsed] = useState(false);
   const openTimerRef = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
@@ -160,7 +141,6 @@ export function Nav() {
     setOpenSectionId((prev) => {
       if (prev === targetId) return prev;
       if (prev && targetId) {
-        // Close current first, then open new after animation
         openTimerRef.current = setTimeout(() => {
           setOpenSectionId(targetId);
         }, 300);
@@ -176,32 +156,37 @@ export function Nav() {
     setOpenSectionId((prev) => (prev === id ? null : id));
   };
 
-  const titleSegments: TypewriterSegment[] = useMemo(
-    () => [
-      { text: '/', style: { color: '#969696' } },
-      { text: 'CYPHER' },
-    ],
-    []
-  );
+  const toggleSideNav = useCallback(() => {
+    setSideCollapsed((prev) => {
+      const next = !prev;
+      document.documentElement.toggleAttribute('data-nav-collapsed', next);
+      return next;
+    });
+  }, []);
 
   return (
     <>
       <Topbar
         title={
           <Link href="/" className={styles.titleLink}>
-            <TypewriterText segments={titleSegments} speed={80} />
+            Wilder World
           </Link>
         }
         className={styles.siteTopbar}
         actions={
-          <a href="#" className={styles.devButton}>
-            DEPLOY AGENTS
-            <ArrowUpRight size={14} color="#969696" />
-          </a>
+          <Link href="/" className={styles.topRightLogoLink} aria-label="Wilder World">
+            <Image
+              src="/wilderworld-logo.png"
+              alt="Wilder World logo"
+              width={42}
+              height={42}
+              className={styles.topRightLogo}
+              priority
+            />
+          </Link>
         }
       />
-      <SectionNav />
-      <nav className={styles.sideNav}>
+      <nav className={`${styles.sideNav} ${sideCollapsed ? styles.sideNavCollapsed : ''}`}>
         {sections.map((section) => (
           <AccordionSection
             key={section.id}
@@ -212,6 +197,7 @@ export function Nav() {
           />
         ))}
       </nav>
+      <BottomWidget collapsed={sideCollapsed} onToggle={toggleSideNav} />
     </>
   );
 }
