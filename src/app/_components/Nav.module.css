@@ -21,7 +21,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 18px;
+  padding: 7px 24px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -78,8 +78,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   text-decoration: none;
 }
 
@@ -95,8 +95,8 @@
 
 .topRightLogo {
   display: block;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
   opacity: 0.95;
 }
