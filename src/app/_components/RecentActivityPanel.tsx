@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import styles from './RecentActivityPanel.module.css';
 
 interface ActivityItem {
@@ -23,9 +24,34 @@ const fakeRecentActivity: ActivityItem[] = [
 ];
 
 export function RecentActivityPanel() {
+  const [isVisible, setIsVisible] = useState(true);
+
+  if (!isVisible) {
+    return (
+      <button
+        type="button"
+        className={styles.panelToggle}
+        onClick={() => setIsVisible(true)}
+        aria-label="Show recent activity panel"
+      >
+        Activity
+      </button>
+    );
+  }
+
   return (
     <aside className={styles.panel} aria-label="Recent activity">
-      <p className={styles.heading}>Recent Activity</p>
+      <div className={styles.header}>
+        <p className={styles.heading}>Recent Activity</p>
+        <button
+          type="button"
+          className={styles.hideButton}
+          onClick={() => setIsVisible(false)}
+          aria-label="Hide recent activity panel"
+        >
+          Hide
+        </button>
+      </div>
       <ul className={styles.list}>
         {fakeRecentActivity.map((item) => (
           <li key={`${item.username}-${item.timeAgo}`} className={styles.listItem}>

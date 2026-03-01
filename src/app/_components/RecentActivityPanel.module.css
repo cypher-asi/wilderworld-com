@@ -13,12 +13,46 @@
   scrollbar-width: none;
 }
 
+.panelToggle {
+  position: fixed;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  z-index: 20;
+  border: 1px solid var(--color-overlay-medium);
+  background: color-mix(in srgb, var(--color-background-primary) 65%, transparent);
+  color: var(--color-text-secondary);
+  padding: 6px 10px;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.panelToggle:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-selection);
+  background: var(--color-overlay-subtle);
+}
+
 .panel::-webkit-scrollbar {
   display: none;
 }
 
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
 .heading {
-  margin: 0 0 8px;
+  margin: 0;
   text-align: right;
   font-size: 0.58rem;
   font-weight: 600;
@@ -26,6 +60,22 @@
   text-transform: uppercase;
   color: var(--color-text-muted);
   opacity: 0.8;
+}
+
+.hideButton {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.8;
+}
+
+.hideButton:hover {
+  color: var(--color-text-secondary);
 }
 
 .list {
@@ -63,6 +113,10 @@
 
 @media (max-width: 1100px) {
   .panel {
+    display: none;
+  }
+
+  .panelToggle {
     display: none;
   }
 }
