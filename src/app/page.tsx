@@ -17,7 +17,15 @@ export default function Home() {
       <Headline />
       <div className={styles.page}>
         <section className={styles.dropWrap}>
-          <video className={styles.dropVideo} src={drop.videoSrc} controls playsInline preload="metadata" />
+          <video
+            className={styles.dropVideo}
+            src={drop.videoSrc}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+          />
           <div className={styles.dropMeta}>
             <p>
               <span className={styles.label}>Countdown:</span> {drop.countdown}
