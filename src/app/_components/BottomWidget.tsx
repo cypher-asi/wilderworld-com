@@ -86,9 +86,9 @@ export function BottomWidget({ collapsed, onToggle }: BottomWidgetProps) {
         target="_blank"
         rel="noopener noreferrer"
         className={styles.projectLabel}
-        aria-label="Visit WILDER WORLD"
+        aria-label="Visit A CYPHER PROJECT"
       >
-        WILDER WORLD
+        A CYPHER PROJECT
       </a>
     </div>
   );

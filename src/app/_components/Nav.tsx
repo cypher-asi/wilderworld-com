@@ -25,7 +25,21 @@ interface NavSection {
 const sections: NavSection[] = [
   { id: 'drops', label: 'DROPS', href: '/drops' },
   { id: 'packs', label: 'PACKS', href: '/packs' },
-  { id: 'collections', label: 'COLLECTIONS', href: '/collections' },
+  { id: 'market', label: 'MARKET', href: '/market' },
+  {
+    id: 'collections',
+    label: 'COLLECTIONS',
+    subItems: [
+      { id: 'collections-wilder-wheels', label: 'WILDER WHEELS', href: '/collections/wilder-wheels' },
+      { id: 'collections-wilder-kicks', label: 'WILDER KICKS', href: '/collections/wilder-kicks' },
+      { id: 'collections-wilder-beasts', label: 'WILDER BEASTS', href: '/collections/wilder-beasts' },
+      { id: 'collections-wilder-motos', label: 'WILDER MOTOS', href: '/collections/wilder-motos' },
+      { id: 'collections-wilder-crafts', label: 'WILDER CRAFTS', href: '/collections/wilder-crafts' },
+      { id: 'collections-wilder-pals', label: 'WILDER PALS', href: '/collections/wilder-pals' },
+      { id: 'collections-wilder-land', label: 'WILDER LAND', href: '/collections/wilder-land' },
+      { id: 'collections-wilder-avatars', label: 'WILDER AVATARS', href: '/collections/wilder-avatars' },
+    ],
+  },
   {
     id: 'wilder-world',
     label: 'WILDER WORLD',
@@ -166,6 +180,16 @@ export function Nav() {
 
   return (
     <>
+      <Link href="/" className={styles.topLeftLogoLink} aria-label="WILDER WORLD">
+        <Image
+          src="/wilderworld-logo.png"
+          alt="WILDER WORLD"
+          width={34}
+          height={34}
+          className={styles.topRightLogo}
+          priority
+        />
+      </Link>
       <Topbar
         title={
           <Link href="/" className={styles.titleLink}>
@@ -174,16 +198,14 @@ export function Nav() {
         }
         className={styles.siteTopbar}
         actions={
-          <Link href="/" className={styles.topRightLogoLink} aria-label="WILDER WORLD">
-            <Image
-              src="/ww-icon.svg"
-              alt="WILDER WORLD"
-              width={34}
-              height={34}
-              className={styles.topRightLogo}
-              priority
-            />
-          </Link>
+          <div className={styles.topRightActions}>
+            <Link href="/login" className={`${styles.devButton} ${styles.loginButton}`}>
+              LOGIN
+            </Link>
+            <Link href="/game" className={styles.devButton}>
+              PLAY NOW
+            </Link>
+          </div>
         }
       />
       <nav className={`${styles.sideNav} ${sideCollapsed ? styles.sideNavCollapsed : ''}`}>

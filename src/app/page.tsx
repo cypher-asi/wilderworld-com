@@ -31,8 +31,9 @@ export default function Home() {
     videoSrc: '/drops/drop-2027844271118733489.mp4',
     countdown: formatCountdown(remainingSeconds),
     itemsLeft: '44 items left',
-    itemName: 'Item Name',
-    description: 'Drop details coming soon.',
+    itemName: 'Stage 2 ECU Remap',
+    industry: 'WHEELS',
+    description: 'Optimized performance tune delivering sharper throttle response and stronger mid-range torque.',
     price: '$44',
   };
 
@@ -52,11 +53,10 @@ export default function Home() {
             preload="metadata"
           />
           <div className={styles.dropMeta}>
-            <div className={styles.countdownRow}>
-              <p className={styles.countdownValue}>{drop.countdown}</p>
-              <span className={styles.itemsLeft}>{drop.itemsLeft}</span>
+            <div className={styles.itemHeader}>
+              <p className={styles.itemName}>{drop.itemName}</p>
+              <span className={styles.industryLabel}>{drop.industry}</span>
             </div>
-            <p className={styles.itemName}>{drop.itemName}</p>
             <div className={styles.itemDescription}>{drop.description}</div>
           </div>
           <div className={styles.buyNowWrap}>
@@ -64,6 +64,10 @@ export default function Home() {
               <span className={styles.buyNowLabel}>BUY NOW</span>
               <span className={styles.buyNowPrice}>{drop.price}</span>
             </button>
+            <div className={styles.countdownRow}>
+              <p className={styles.countdownValue}>{drop.countdown}</p>
+              <span className={styles.itemsLeft}>{drop.itemsLeft}</span>
+            </div>
           </div>
         </section>
       </div>
