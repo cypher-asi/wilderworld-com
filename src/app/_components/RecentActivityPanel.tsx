@@ -26,42 +26,33 @@ const fakeRecentActivity: ActivityItem[] = [
 export function RecentActivityPanel() {
   const [isVisible, setIsVisible] = useState(true);
 
-  if (!isVisible) {
-    return (
+  return (
+    <>
+      {isVisible && (
+        <aside className={styles.panel} aria-label="Recent activity">
+          <p className={styles.heading}>Activity</p>
+          <ul className={styles.list}>
+            {fakeRecentActivity.map((item) => (
+              <li key={`${item.username}-${item.timeAgo}`} className={styles.listItem}>
+                <span className={styles.activityLine}>
+                  <span className={styles.username}>@{item.username}</span> {item.action} {item.quantity}
+                </span>
+                <span className={styles.timeAgo}>{item.timeAgo}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
       <button
         type="button"
-        className={styles.panelToggle}
-        onClick={() => setIsVisible(true)}
-        aria-label="Show recent activity panel"
+        className={`${styles.chevronToggle} ${styles.chevronAnchor} ${isVisible ? styles.chevronOpen : styles.chevronClosed}`}
+        onClick={() => setIsVisible((current) => !current)}
+        aria-label={isVisible ? 'Hide recent activity panel' : 'Show recent activity panel'}
       >
-        Activity
+        <span className={styles.chevronIcon} aria-hidden="true">
+          &#8250;
+        </span>
       </button>
-    );
-  }
-
-  return (
-    <aside className={styles.panel} aria-label="Recent activity">
-      <p className={styles.heading}>Activity</p>
-      <ul className={styles.list}>
-        {fakeRecentActivity.map((item) => (
-          <li key={`${item.username}-${item.timeAgo}`} className={styles.listItem}>
-            <span className={styles.activityLine}>
-              <span className={styles.username}>@{item.username}</span> {item.action} {item.quantity}
-            </span>
-            <span className={styles.timeAgo}>{item.timeAgo}</span>
-          </li>
-        ))}
-      </ul>
-      <div className={styles.hideRow}>
-        <button
-          type="button"
-          className={styles.hideButton}
-          onClick={() => setIsVisible(false)}
-          aria-label="Hide recent activity panel"
-        >
-          Hide
-        </button>
-      </div>
-    </aside>
+    </>
   );
 }

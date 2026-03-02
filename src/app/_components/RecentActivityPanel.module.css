@@ -1,7 +1,7 @@
 .panel {
   position: fixed;
   top: 50%;
-  right: 24px;
+  right: 28px;
   transform: translateY(-50%);
   width: min(24vw, 250px);
   max-height: min(52vh, 420px);
@@ -9,38 +9,48 @@
   background: color-mix(in srgb, var(--color-background-primary) 55%, transparent);
   backdrop-filter: blur(3px);
   z-index: 20;
-  overflow-y: auto;
-  scrollbar-width: none;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
-.panelToggle {
-  position: fixed;
-  top: 50%;
-  right: 24px;
-  transform: translateY(-50%);
-  z-index: 20;
-  border: 1px solid var(--color-overlay-medium);
-  background: color-mix(in srgb, var(--color-background-primary) 65%, transparent);
+.chevronToggle {
+  border: none;
+  background: transparent;
   color: var(--color-text-secondary);
-  padding: 6px 10px;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  line-height: 1;
   cursor: pointer;
-  transition:
-    color 150ms ease,
-    border-color 150ms ease,
-    background 150ms ease;
+  opacity: 0.8;
+  transition: color 150ms ease, opacity 150ms ease;
 }
 
-.panelToggle:hover {
+.chevronToggle:hover {
   color: var(--color-text-primary);
-  border-color: var(--color-selection);
-  background: var(--color-overlay-subtle);
+  opacity: 1;
 }
 
-.panel::-webkit-scrollbar {
-  display: none;
+.chevronIcon {
+  display: block;
+  font-size: 1.1rem;
+  transition: transform 180ms ease;
+}
+
+.chevronOpen .chevronIcon {
+  transform: rotate(0deg);
+}
+
+.chevronClosed .chevronIcon {
+  transform: rotate(180deg);
+}
+
+.chevronAnchor {
+  position: fixed;
+  top: calc(50% + min(26vh, 210px) + 4px);
+  right: 36px;
+  z-index: 21;
 }
 
 .heading {
@@ -54,34 +64,18 @@
   opacity: 0.8;
 }
 
-.hideRow {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 10px;
-}
-
-.hideButton {
-  border: none;
-  background: transparent;
-  color: var(--color-text-muted);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  padding: 0;
-  opacity: 0.8;
-}
-
-.hideButton:hover {
-  color: var(--color-text-secondary);
-}
-
 .list {
   list-style: none;
   display: grid;
   gap: 8px;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
 }
 
 .listItem {
@@ -114,7 +108,7 @@
     display: none;
   }
 
-  .panelToggle {
+  .chevronToggle {
     display: none;
   }
 }
