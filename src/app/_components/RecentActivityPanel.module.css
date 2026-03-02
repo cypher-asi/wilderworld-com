@@ -12,6 +12,19 @@
   overflow: hidden;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.panelVisible {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.panelHidden {
+  transform: translateY(-50%) translateX(28px);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .chevronToggle {

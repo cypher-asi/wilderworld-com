@@ -28,21 +28,23 @@ export function RecentActivityPanel() {
 
   return (
     <>
-      {isVisible && (
-        <aside className={styles.panel} aria-label="Recent activity">
-          <p className={styles.heading}>Activity</p>
-          <ul className={styles.list}>
-            {fakeRecentActivity.map((item) => (
-              <li key={`${item.username}-${item.timeAgo}`} className={styles.listItem}>
-                <span className={styles.activityLine}>
-                  <span className={styles.username}>@{item.username}</span> {item.action} {item.quantity}
-                </span>
-                <span className={styles.timeAgo}>{item.timeAgo}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      )}
+      <aside
+        className={`${styles.panel} ${isVisible ? styles.panelVisible : styles.panelHidden}`}
+        aria-label="Recent activity"
+        aria-hidden={!isVisible}
+      >
+        <p className={styles.heading}>Activity</p>
+        <ul className={styles.list}>
+          {fakeRecentActivity.map((item) => (
+            <li key={`${item.username}-${item.timeAgo}`} className={styles.listItem}>
+              <span className={styles.activityLine}>
+                <span className={styles.username}>@{item.username}</span> {item.action} {item.quantity}
+              </span>
+              <span className={styles.timeAgo}>{item.timeAgo}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
       <button
         type="button"
         className={`${styles.chevronToggle} ${styles.chevronAnchor} ${isVisible ? styles.chevronOpen : styles.chevronClosed}`}
