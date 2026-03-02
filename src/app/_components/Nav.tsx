@@ -27,7 +27,7 @@ const sections: NavSection[] = [
     id: 'economy',
     label: 'SHOP',
     subItems: [
-      { id: 'economy-drops', label: 'DROPS', href: '/drops' },
+      { id: 'economy-drops', label: 'DAILY', href: '/drops' },
       { id: 'economy-packs', label: 'PACKS', href: '/packs' },
       { id: 'economy-mining', label: 'MINING', href: '/mining' },
       { id: 'economy-trade', label: 'TRADE', href: '/trade' },
@@ -72,12 +72,19 @@ const sections: NavSection[] = [
     id: 'exchanges',
     label: 'WILD',
     subItems: [
-      { id: 'exchange-uniswap', label: 'UNISWAP', href: '/uniswap' },
-      { id: 'exchange-gate', label: 'GATE', href: '/gate' },
-      { id: 'exchange-kucoin', label: 'KUCOIN', href: '/kucoin' },
+      { id: 'token-ethereum', label: 'ETHEREUM', href: '/ethereum' },
+      { id: 'token-solana', label: 'SOLANA', href: '/solana' },
+      { id: 'token-base', label: 'BASE', href: '/base' },
+      { id: 'token-z-chain', label: 'Z CHAIN', href: '/z-chain' },
+      { id: 'token-gate', label: 'GATE', href: '/gate' },
+      { id: 'token-kucoin', label: 'KUCOIN', href: '/kucoin' },
+      { id: 'token-coinmarketcap', label: 'COIN MARKET CAP', href: '/coinmarketcap' },
+      { id: 'token-coingecko', label: 'COIN GECKO', href: '/coingecko' },
+      { id: 'token-dexscreener', label: 'DEX SCREENER', href: '/dexscreener' },
     ],
   },
   { id: 'news', label: 'NEWS', href: '/news' },
+  { id: 'metrics', label: 'METRICS', href: '/metrics' },
 ];
 
 function AccordionSection({
@@ -212,7 +219,7 @@ export function Nav() {
               LOGIN
             </Link>
             <Link href="/game" className={styles.devButton}>
-              PLAY NOW
+              BOOTLOADER
             </Link>
           </div>
         }
