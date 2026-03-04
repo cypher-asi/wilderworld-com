@@ -1,8 +1,9 @@
 'use client';
 
 import { useMemo } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import styles from './page.module.css';
 
 interface GridItem {
@@ -45,6 +46,7 @@ function generateRecs(baseSeed: number, count: number): GridItem[] {
 
 export default function PostPage() {
   const params = useParams();
+  const router = useRouter();
   const postSeed = Number(params.id);
   const postHeight = heightFromSeed(postSeed);
   const authorName = AUTHOR_NAMES[postSeed % AUTHOR_NAMES.length];
@@ -54,12 +56,16 @@ export default function PostPage() {
 
   return (
     <div className={styles.page}>
-      <Link href="/explore" className={styles.back}>
-        &#x2190; Explore
-      </Link>
-
       <div className={styles.container}>
         <div className={styles.left}>
+          <button
+            type="button"
+            className={styles.back}
+            onClick={() => router.back()}
+            aria-label="Go back"
+          >
+            <ArrowLeft size={18} />
+          </button>
           <img
             src={`https://picsum.photos/seed/${postSeed}/800/${Math.round(800 * (postHeight / 400))}`}
             alt=""

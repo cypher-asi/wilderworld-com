@@ -1,0 +1,1 @@
+export { FeaturedDropsBanner } from './FeaturedDropsBanner';

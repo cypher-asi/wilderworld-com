@@ -1,7 +1,7 @@
 'use client';
 
 import { useTheme } from '@cypher-asi/zui';
-import { ChevronLeft, Sun, Moon, FileText } from 'lucide-react';
+import { ChevronLeft, Sun, Moon, FileText, LogIn } from 'lucide-react';
 import Link from 'next/link';
 import styles from './BottomWidget.module.css';
 
@@ -38,6 +38,14 @@ export function BottomWidget({ collapsed, onToggle }: BottomWidgetProps) {
   return (
     <div className={styles.widgetWrap}>
       <div className={`${styles.widget} ${collapsed ? styles.widgetCollapsed : ''}`}>
+        <Link
+          href="/login"
+          className={`${styles.loginBtn} ${collapsed ? styles.iconBtnHidden : ''}`}
+          aria-label="Login"
+        >
+          <LogIn size={12} />
+          <span>LOGIN</span>
+        </Link>
         <button
           className={styles.toggleBtn}
           onClick={onToggle}

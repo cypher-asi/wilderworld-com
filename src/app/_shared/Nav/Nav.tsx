@@ -96,9 +96,6 @@ export function Nav() {
         className={styles.siteTopbar}
         actions={
           <div className={styles.topRightActions}>
-            <Link href="/login" className={`${styles.devButton} ${styles.loginButton}`}>
-              LOGIN
-            </Link>
             <Link href="/game" className={styles.devButton}>
               PLAY
             </Link>
