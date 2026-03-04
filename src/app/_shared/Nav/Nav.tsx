@@ -26,7 +26,7 @@ interface SidebarItem {
 }
 
 const sidebarItems: SidebarItem[] = [
-  { id: 'drop', label: 'Drop', href: '/', icon: Droplets },
+  { id: 'drip', label: 'Drip', href: '/', icon: Droplets },
   { id: 'play', label: 'Play', href: '/play', icon: Gamepad2 },
   { id: 'explore', label: 'Explore', href: '/explore', icon: Compass },
   { id: 'trade', label: 'Trade', href: '/trade', icon: ArrowLeftRight },
