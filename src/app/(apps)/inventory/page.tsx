@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { Swords, Car, PawPrint, Footprints, Home, Gem } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { InventorySlot } from './_components/InventorySlot';
 import type { InventoryItem } from './_components/InventorySlot';
 import { ItemInspector } from './_components/ItemInspector';
@@ -19,6 +21,21 @@ const filterCategories = [
 ] as const;
 
 type FilterId = (typeof filterCategories)[number]['id'];
+
+interface BackpackSlotDef {
+  type: string;
+  label: string;
+  icon: LucideIcon;
+}
+
+const backpackSlots: BackpackSlotDef[] = [
+  { type: 'Weapon', label: 'Weapon', icon: Swords },
+  { type: 'Vehicle', label: 'Vehicle', icon: Car },
+  { type: 'Creature', label: 'Creature', icon: PawPrint },
+  { type: 'Sneaker', label: 'Sneaker', icon: Footprints },
+  { type: 'Property', label: 'Property', icon: Home },
+  { type: 'Resource', label: 'Resource', icon: Gem },
+];
 
 const items: InventoryItem[] = [
   {
@@ -256,13 +273,34 @@ const items: InventoryItem[] = [
 export default function InventoryPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [activeFilter, setActiveFilter] = useState<FilterId>('all');
+  const [equipped, setEquipped] = useState<Record<string, string>>({});
+
   const selectedItem = items.find((i) => i.id === selectedId) ?? null;
+  const equippedIds = new Set(Object.values(equipped));
 
   const filtered = activeFilter === 'all'
     ? items
     : items.filter((i) => i.type === activeFilter);
 
   const emptySlots = Math.max(0, GRID_SLOTS - filtered.length);
+
+  const handleBackpackClick = useCallback(
+    (slotType: string) => {
+      if (equipped[slotType]) {
+        setEquipped((prev) => {
+          const next = { ...prev };
+          delete next[slotType];
+          return next;
+        });
+        return;
+      }
+      if (selectedItem && selectedItem.type === slotType) {
+        setEquipped((prev) => ({ ...prev, [slotType]: selectedItem.id }));
+        setSelectedId(null);
+      }
+    },
+    [equipped, selectedItem],
+  );
 
   return (
     <div className={styles.page}>
@@ -292,12 +330,47 @@ export default function InventoryPage() {
               key={item.id}
               item={item}
               selected={item.id === selectedId}
+              equipped={equippedIds.has(item.id)}
               onClick={() => setSelectedId(item.id === selectedId ? null : item.id)}
             />
           ))}
           {Array.from({ length: emptySlots }, (_, i) => (
             <InventorySlot key={`empty-${i}`} />
           ))}
+        </div>
+
+        <h2 className={styles.sectionTitle}>Backpack</h2>
+        <div className={styles.backpackGrid}>
+          {backpackSlots.map((slot) => {
+            const Icon = slot.icon;
+            const equippedItem = equipped[slot.type]
+              ? items.find((i) => i.id === equipped[slot.type])
+              : null;
+            const canEquip = !equippedItem && selectedItem?.type === slot.type;
+
+            return (
+              <button
+                key={slot.type}
+                type="button"
+                className={`${styles.backpackSlot} ${equippedItem ? styles.backpackFilled : ''} ${canEquip ? styles.backpackReady : ''}`}
+                onClick={() => handleBackpackClick(slot.type)}
+              >
+                {equippedItem ? (
+                  <>
+                    <span className={styles.backpackItemLetter}>{equippedItem.name[0]}</span>
+                    <span className={styles.backpackItemName}>{equippedItem.name}</span>
+                    <span className={styles.backpackUnequip}>Unequip</span>
+                  </>
+                ) : (
+                  <>
+                    <Icon size={20} strokeWidth={1.4} className={styles.backpackIcon} />
+                    <span className={styles.backpackLabel}>{slot.label}</span>
+                    {canEquip && <span className={styles.backpackEquipHint}>Equip</span>}
+                  </>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

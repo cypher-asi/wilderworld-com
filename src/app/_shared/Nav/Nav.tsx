@@ -8,6 +8,7 @@ import { Topbar } from '@cypher-asi/zui';
 import {
   Droplets,
   Gamepad2,
+  Swords,
   Compass,
   ArrowLeftRight,
   Package,
@@ -28,6 +29,7 @@ interface SidebarItem {
 const sidebarItems: SidebarItem[] = [
   { id: 'drip', label: 'Drip', href: '/', icon: Droplets },
   { id: 'play', label: 'Play', href: '/play', icon: Gamepad2 },
+  { id: 'character', label: 'Character', href: '/character', icon: Swords },
   { id: 'explore', label: 'Explore', href: '/explore', icon: Compass },
   { id: 'trade', label: 'Trade', href: '/trade', icon: ArrowLeftRight },
   { id: 'inventory', label: 'Inventory', href: '/inventory', icon: Package },
