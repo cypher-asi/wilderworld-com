@@ -5,7 +5,7 @@
 
 .content {
   margin-right: var(--sidebar-width);
-  padding: 52px 3px 3px;
+  padding: 0 3px 3px;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -45,7 +45,7 @@
 
 @media (max-width: 768px) {
   .content {
-    padding: 52px 3px 3px;
+    padding: 0 3px 3px;
   }
 
   .collectionsGrid {

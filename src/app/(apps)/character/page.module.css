@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 68px 28px 0;
+  padding: 20px 28px 0;
   position: relative;
   z-index: 5;
 }
@@ -278,7 +278,7 @@
 
 @media (max-width: 768px) {
   .topBar {
-    padding: 64px 16px 0;
+    padding: 20px 16px 0;
   }
 
   .avatarContainer {

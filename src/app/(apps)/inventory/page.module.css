@@ -5,7 +5,7 @@
 
 .content {
   margin-right: var(--sidebar-width);
-  padding: 72px 28px 40px;
+  padding: 20px 28px 40px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -169,7 +169,7 @@
 
 @media (max-width: 768px) {
   .content {
-    padding: 64px 16px 32px;
+    padding: 20px 16px 32px;
   }
 
   .grid {

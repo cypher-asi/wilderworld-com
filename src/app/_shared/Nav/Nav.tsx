@@ -4,7 +4,6 @@ import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Topbar } from '@cypher-asi/zui';
 import {
   Droplets,
   Gamepad2,
@@ -27,8 +26,8 @@ interface SidebarItem {
 
 const sidebarItems: SidebarItem[] = [
   { id: 'drip', label: 'Drip', href: '/', icon: Droplets },
-  { id: 'play', label: 'Play', href: '/play', icon: Gamepad2 },
   { id: 'explore', label: 'Explore', href: '/explore', icon: Compass },
+  { id: 'play', label: 'Play', href: '/play', icon: Gamepad2 },
   { id: 'trade', label: 'Trade', href: '/trade', icon: ArrowLeftRight },
   { id: 'inventory', label: 'Inventory', href: '/inventory', icon: Package },
   { id: 'character', label: 'Character', href: '/character', icon: Swords },
@@ -46,10 +45,6 @@ export function Nav() {
       return next;
     });
   }, []);
-
-  const isExplore = pathname === '/explore' || pathname.startsWith('/explore/');
-  const isPost = pathname.startsWith('/post/');
-  const hideTitle = isExplore || isPost;
 
   return (
     <>
@@ -85,23 +80,11 @@ export function Nav() {
         </nav>
         <BottomWidget collapsed={sideCollapsed} onToggle={toggleSideNav} />
       </aside>
-      <Topbar
-        title={
-          !hideTitle ? (
-            <Link href="/" className={styles.titleLink}>
-              WILDER WORLD
-            </Link>
-          ) : null
-        }
-        className={styles.siteTopbar}
-        actions={
-          <div className={styles.topRightActions}>
-            <Link href="/game" className={styles.devButton}>
-              PLAY
-            </Link>
-          </div>
-        }
-      />
+      <div className={styles.topRightActions}>
+        <Link href="/game" className={styles.devButton}>
+          PLAY
+        </Link>
+      </div>
     </>
   );
 }
