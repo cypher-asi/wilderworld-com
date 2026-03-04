@@ -73,6 +73,7 @@ export default function ExplorePage() {
 
   return (
     <div className={styles.page}>
+      <div className={styles.edgeLeft} />
       <div className={styles.grid}>
         {items.map((item) => (
           <div key={item.id} className={styles.card}>

@@ -45,6 +45,8 @@ export function Nav() {
     });
   }, []);
 
+  const isExplore = pathname === '/explore' || pathname.startsWith('/explore/');
+
   return (
     <>
       <Link href="/" className={styles.topLeftLogoLink} aria-label="WILDER WORLD">
@@ -59,9 +61,11 @@ export function Nav() {
       </Link>
       <Topbar
         title={
-          <Link href="/" className={styles.titleLink}>
-            WILDER WORLD
-          </Link>
+          !isExplore ? (
+            <Link href="/" className={styles.titleLink}>
+              WILDER WORLD
+            </Link>
+          ) : null
         }
         className={styles.siteTopbar}
         actions={

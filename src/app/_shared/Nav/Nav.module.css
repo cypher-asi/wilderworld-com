@@ -40,7 +40,8 @@
     linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom left / var(--corner-len) 1px,
     linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom left / 1px var(--corner-len),
     linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom right / var(--corner-len) 1px,
-    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom right / 1px var(--corner-len);
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom right / 1px var(--corner-len),
+    rgba(0, 0, 0, 0.45);
 }
 
 .devButton:hover {
@@ -53,7 +54,7 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--color-text-secondary);
-  background: none;
+  background: rgba(0, 0, 0, 0.45);
 }
 
 .loginButton:hover {

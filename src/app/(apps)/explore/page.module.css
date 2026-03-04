@@ -1,6 +1,18 @@
 .page {
   min-height: 100dvh;
   padding: 0;
+  position: relative;
+}
+
+.edgeLeft {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 320px;
+  background: linear-gradient(to right, #000 55%, transparent 100%);
+  z-index: 50;
+  pointer-events: none;
 }
 
 .grid {
