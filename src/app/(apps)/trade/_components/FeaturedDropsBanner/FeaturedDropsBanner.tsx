@@ -22,7 +22,7 @@ const featuredDrops: FeaturedDrop[] = [
     items: '10,000',
     totalVolume: '563.64 ETH',
     listed: '8.2%',
-    bgColor: 'linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 50%, #3d3020 100%)',
+    bgColor: '#1a1a1a',
   },
   {
     title: 'Wilder Wheels',
@@ -31,7 +31,7 @@ const featuredDrops: FeaturedDrop[] = [
     items: '5,000',
     totalVolume: '1,240 ETH',
     listed: '4.1%',
-    bgColor: 'linear-gradient(135deg, #1a2a3a 0%, #0d1f2d 50%, #2a1a3d 100%)',
+    bgColor: '#1a1a1a',
   },
   {
     title: 'Wilder Cribs',
@@ -40,7 +40,7 @@ const featuredDrops: FeaturedDrop[] = [
     items: '3,500',
     totalVolume: '890.2 ETH',
     listed: '6.7%',
-    bgColor: 'linear-gradient(135deg, #2d1a1a 0%, #1a0d0d 50%, #3d2a20 100%)',
+    bgColor: '#1a1a1a',
   },
 ];
 

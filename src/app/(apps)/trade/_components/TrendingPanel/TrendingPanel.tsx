@@ -39,13 +39,8 @@ const tabs: { id: TabId; label: string }[] = [
 const periods: TimePeriod[] = ['1d', '7d', '30d'];
 
 function CollectionAvatar({ name }: { name: string }) {
-  const hue = name.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0) % 360;
   return (
-    <div
-      className={styles.avatar}
-      style={{ background: `hsl(${hue}, 40%, 30%)` }}
-      aria-hidden="true"
-    >
+    <div className={styles.avatar} aria-hidden="true">
       <span className={styles.avatarLetter}>{name[0]}</span>
     </div>
   );

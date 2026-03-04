@@ -24,10 +24,10 @@
 
 .tabs {
   display: inline-flex;
-  gap: 2px;
+  gap: 1px;
   background: var(--color-overlay-light);
-  border-radius: 8px;
-  padding: 2px;
+  border-radius: 0;
+  padding: 1px;
 }
 
 .tab {
@@ -37,7 +37,7 @@
   font-size: 0.72rem;
   font-weight: 600;
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: 0;
   cursor: pointer;
   transition: color 150ms ease, background 150ms ease;
   letter-spacing: 0.02em;
@@ -54,10 +54,10 @@
 
 .periodGroup {
   display: inline-flex;
-  gap: 2px;
+  gap: 1px;
   background: var(--color-overlay-light);
-  border-radius: 8px;
-  padding: 2px;
+  border-radius: 0;
+  padding: 1px;
 }
 
 .periodButton {
@@ -67,7 +67,7 @@
   font-size: 0.65rem;
   font-weight: 600;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: 0;
   cursor: pointer;
   transition: color 150ms ease, background 150ms ease;
 }
@@ -112,7 +112,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: 0;
   cursor: pointer;
   transition: background 150ms ease;
   gap: 8px;
@@ -133,12 +133,13 @@
 .avatar {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 0;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: #1a1a1a;
 }
 
 .avatarLetter {

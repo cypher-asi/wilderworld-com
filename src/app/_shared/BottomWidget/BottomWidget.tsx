@@ -37,15 +37,15 @@ export function BottomWidget({ collapsed, onToggle }: BottomWidgetProps) {
 
   return (
     <div className={styles.widgetWrap}>
+      <Link
+        href="/login"
+        className={`${styles.loginBtn} ${collapsed ? styles.loginBtnHidden : ''}`}
+        aria-label="Login"
+      >
+        <LogIn size={12} />
+        <span>LOGIN</span>
+      </Link>
       <div className={`${styles.widget} ${collapsed ? styles.widgetCollapsed : ''}`}>
-        <Link
-          href="/login"
-          className={`${styles.loginBtn} ${collapsed ? styles.iconBtnHidden : ''}`}
-          aria-label="Login"
-        >
-          <LogIn size={12} />
-          <span>LOGIN</span>
-        </Link>
         <button
           className={styles.toggleBtn}
           onClick={onToggle}

@@ -1,0 +1,45 @@
+import styles from './InventorySlot.module.css';
+
+export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+
+export interface InventoryItem {
+  id: string;
+  name: string;
+  collection: string;
+  rarity: Rarity;
+  type: string;
+  bgColor: string;
+  stats: { label: string; value: string }[];
+}
+
+interface InventorySlotProps {
+  item?: InventoryItem;
+  selected?: boolean;
+  onClick?: () => void;
+}
+
+const rarityClass: Record<Rarity, string> = {
+  common: styles.rarityCommon,
+  uncommon: styles.rarityUncommon,
+  rare: styles.rarityRare,
+  epic: styles.rarityEpic,
+  legendary: styles.rarityLegendary,
+};
+
+export function InventorySlot({ item, selected, onClick }: InventorySlotProps) {
+  if (!item) {
+    return <div className={`${styles.slot} ${styles.slotEmpty}`} />;
+  }
+
+  return (
+    <div
+      className={`${styles.slot} ${selected ? styles.slotSelected : ''}`}
+      onClick={onClick}
+    >
+      <div className={styles.thumbnail}>
+        <span className={styles.thumbLabel}>{item.name[0]}</span>
+      </div>
+      <div className={`${styles.rarityStrip} ${rarityClass[item.rarity]}`} />
+    </div>
+  );
+}

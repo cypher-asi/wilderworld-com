@@ -1,2 +1,77 @@
 .page {
+  min-height: 100dvh;
+  position: relative;
+}
+
+.content {
+  margin-right: var(--sidebar-width);
+  padding: 72px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.filterButton {
+  border: 1px solid var(--color-overlay-medium);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.filterButton:hover {
+  color: var(--color-text-secondary);
+  border-color: var(--color-text-muted);
+}
+
+.filterActive {
+  background: var(--color-overlay-medium);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 4px;
+}
+
+@media (max-width: 1100px) {
+  .content {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 64px 16px 32px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 3px;
+  }
 }
