@@ -81,8 +81,8 @@ export function Nav() {
         <BottomWidget collapsed={sideCollapsed} onToggle={toggleSideNav} />
       </aside>
       <div className={styles.topRightActions}>
-        <Link href="/game" className={styles.devButton}>
-          PLAY
+        <Link href="/mint" className={styles.devButton}>
+          MINT
         </Link>
       </div>
     </>
