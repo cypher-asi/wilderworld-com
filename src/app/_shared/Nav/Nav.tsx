@@ -14,7 +14,7 @@ import {
   Settings,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { BottomWidget } from './BottomWidget';
+import { BottomWidget } from '../BottomWidget';
 import styles from './Nav.module.css';
 
 interface SidebarItem {

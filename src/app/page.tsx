@@ -1,8 +1,8 @@
  'use client';
 
 import { useEffect, useState } from 'react';
-import { Headline } from './_components/Headline';
-import { RecentActivityPanel } from './_components/RecentActivityPanel';
+import { Headline } from './_shared/Headline';
+import { RecentActivityPanel } from './_shared/RecentActivityPanel';
 import styles from './page.module.css';
 
 const SIMULATED_COUNTDOWN_SECONDS = 3 * 24 * 60 * 60 + 4 * 60 * 60 + 12 * 60 + 30;

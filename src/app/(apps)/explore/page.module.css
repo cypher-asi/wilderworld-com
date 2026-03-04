@@ -1,0 +1,73 @@
+.page {
+  min-height: 100dvh;
+  padding: 0;
+}
+
+.grid {
+  columns: 7;
+  column-gap: 3px;
+  padding: 3px;
+}
+
+.card {
+  break-inside: avoid;
+  margin-bottom: 3px;
+  overflow: hidden;
+  position: relative;
+  background: #111;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.2s ease;
+}
+
+.card:hover::after {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.image {
+  width: 100%;
+  display: block;
+  border-radius: 0;
+}
+
+.sentinel {
+  height: 1px;
+  width: 100%;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+  color: var(--color-text-secondary, #666);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1600px) {
+  .grid { columns: 6; }
+}
+
+@media (max-width: 1300px) {
+  .grid { columns: 5; }
+}
+
+@media (max-width: 1000px) {
+  .grid { columns: 4; }
+}
+
+@media (max-width: 750px) {
+  .grid { columns: 3; }
+}
+
+@media (max-width: 480px) {
+  .grid { columns: 2; }
+}

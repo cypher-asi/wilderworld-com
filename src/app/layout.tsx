@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import '@cypher-asi/zui/styles';
 import './styles/globals.css';
-import { Nav } from './_components/Nav';
-import { ThemeWrapper } from './_components/ThemeWrapper';
+import { Nav } from './_shared/Nav';
+import { ThemeWrapper } from './_shared/ThemeWrapper';
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
