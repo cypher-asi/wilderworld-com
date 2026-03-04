@@ -5,7 +5,7 @@
 }
 
 .grid {
-  columns: 6;
+  columns: 5;
   column-gap: 3px;
   padding: 3px;
 }
@@ -36,6 +36,7 @@
 
 .image {
   width: 100%;
+  height: auto;
   display: block;
   border-radius: 0;
 }
@@ -56,21 +57,17 @@
 }
 
 @media (max-width: 1600px) {
-  .grid { columns: 5; }
-}
-
-@media (max-width: 1300px) {
   .grid { columns: 4; }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1300px) {
   .grid { columns: 3; }
 }
 
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   .grid { columns: 2; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 750px) {
   .grid { columns: 1; }
 }
