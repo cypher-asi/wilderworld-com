@@ -1,13 +1,12 @@
 'use client';
 
 import { useTheme } from '@cypher-asi/zui';
-import { ChevronLeft, Sun, Moon, FileText, LogIn, PieChart } from 'lucide-react';
+import { Sun, Moon, FileText, LogIn, PieChart } from 'lucide-react';
 import Link from 'next/link';
 import styles from './BottomWidget.module.css';
 
 interface BottomWidgetProps {
   collapsed: boolean;
-  onToggle: () => void;
 }
 
 function XIcon({ size = 12 }: { size?: number }) {
@@ -18,7 +17,7 @@ function XIcon({ size = 12 }: { size?: number }) {
   );
 }
 
-export function BottomWidget({ collapsed, onToggle }: BottomWidgetProps) {
+export function BottomWidget({ collapsed }: BottomWidgetProps) {
   const { resolvedTheme, setTheme } = useTheme();
 
   const toggleTheme = () => {
@@ -38,16 +37,6 @@ export function BottomWidget({ collapsed, onToggle }: BottomWidgetProps) {
         <span>LOGIN</span>
       </Link>
       <div className={`${styles.widget} ${collapsed ? styles.widgetCollapsed : ''}`}>
-        <button
-          className={styles.toggleBtn}
-          onClick={onToggle}
-          aria-label={collapsed ? 'Expand side menu' : 'Collapse side menu'}
-        >
-          <ChevronLeft
-            size={14}
-            className={`${styles.toggleIcon} ${collapsed ? styles.toggleIconCollapsed : ''}`}
-          />
-        </button>
         <Link
           href="/docs"
           className={`${styles.iconBtn} ${hiddenClass}`}

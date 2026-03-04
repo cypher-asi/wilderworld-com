@@ -12,6 +12,7 @@ import {
   Package,
   Swords,
   Settings,
+  ChevronLeft,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { BottomWidget } from '../BottomWidget';
@@ -78,8 +79,18 @@ export function Nav() {
             );
           })}
         </nav>
-        <BottomWidget collapsed={sideCollapsed} onToggle={toggleSideNav} />
+        <BottomWidget collapsed={sideCollapsed} />
       </aside>
+      <button
+        className={styles.collapseToggle}
+        onClick={toggleSideNav}
+        aria-label={sideCollapsed ? 'Expand side menu' : 'Collapse side menu'}
+      >
+        <ChevronLeft
+          size={14}
+          className={`${styles.collapseToggleIcon} ${sideCollapsed ? styles.collapseToggleIconCollapsed : ''}`}
+        />
+      </button>
       <div className={styles.topRightActions}>
         <Link href="/mint" className={styles.devButton}>
           MINT
