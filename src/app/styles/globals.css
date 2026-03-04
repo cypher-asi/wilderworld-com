@@ -22,6 +22,10 @@
   --site-fade-to: #f4f4f6;
 }
 
+:root {
+  --sidebar-width: 240px;
+}
+
 *,
 *::before,
 *::after {
@@ -51,6 +55,14 @@ body {
 
 body::-webkit-scrollbar {
   display: none;
+}
+
+main {
+  transition: margin-left 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[data-nav-collapsed] main {
+  margin-left: 0 !important;
 }
 
 a {

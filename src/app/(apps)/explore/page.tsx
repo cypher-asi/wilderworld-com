@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import Link from 'next/link';
 import styles from './page.module.css';
 
 interface GridItem {
@@ -76,7 +77,7 @@ export default function ExplorePage() {
       <div className={styles.edgeLeft} />
       <div className={styles.grid}>
         {items.map((item) => (
-          <div key={item.id} className={styles.card}>
+          <Link key={item.id} href={`/post/${item.seed}`} className={styles.card}>
             <img
               src={`https://picsum.photos/seed/${item.seed}/400/${item.height}`}
               alt=""
@@ -85,7 +86,7 @@ export default function ExplorePage() {
               width={400}
               height={item.height}
             />
-          </div>
+          </Link>
         ))}
       </div>
       <div ref={sentinelRef} className={styles.sentinel} />

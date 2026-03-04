@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Topbar } from '@cypher-asi/zui';
 import {
+  Droplets,
   Gamepad2,
   Compass,
   ArrowLeftRight,
@@ -25,6 +26,7 @@ interface SidebarItem {
 }
 
 const sidebarItems: SidebarItem[] = [
+  { id: 'drop', label: 'Drop', href: '/', icon: Droplets },
   { id: 'play', label: 'Play', href: '/play', icon: Gamepad2 },
   { id: 'explore', label: 'Explore', href: '/explore', icon: Compass },
   { id: 'trade', label: 'Trade', href: '/trade', icon: ArrowLeftRight },
@@ -46,22 +48,46 @@ export function Nav() {
   }, []);
 
   const isExplore = pathname === '/explore' || pathname.startsWith('/explore/');
+  const isPost = pathname.startsWith('/post/');
+  const hideTitle = isExplore || isPost;
 
   return (
     <>
-      <Link href="/" className={styles.topLeftLogoLink} aria-label="WILDER WORLD">
-        <Image
-          src="/wilderworld-logo.png"
-          alt="WILDER WORLD"
-          width={34}
-          height={34}
-          className={styles.topRightLogo}
-          priority
-        />
-      </Link>
+      <aside className={`${styles.sidebar} ${sideCollapsed ? styles.sidebarCollapsed : ''}`}>
+        <Link href="/" className={styles.topLeftLogoLink} aria-label="WILDER WORLD">
+          <Image
+            src="/wilderworld-logo.png"
+            alt="WILDER WORLD"
+            width={34}
+            height={34}
+            className={styles.topRightLogo}
+            priority
+          />
+        </Link>
+        <nav className={styles.sideNav}>
+          {sidebarItems.map((item) => {
+            const Icon = item.icon;
+            const isActive =
+              item.href === '/'
+                ? pathname === '/'
+                : pathname === item.href || pathname.startsWith(item.href + '/');
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                className={`${styles.sideNavItem} ${isActive ? styles.sideNavItemActive : ''}`}
+              >
+                <Icon size={22} strokeWidth={isActive ? 2.4 : 1.8} />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+        <BottomWidget collapsed={sideCollapsed} onToggle={toggleSideNav} />
+      </aside>
       <Topbar
         title={
-          !isExplore ? (
+          !hideTitle ? (
             <Link href="/" className={styles.titleLink}>
               WILDER WORLD
             </Link>
@@ -79,24 +105,6 @@ export function Nav() {
           </div>
         }
       />
-      <nav className={`${styles.sideNav} ${sideCollapsed ? styles.sideNavCollapsed : ''}`}>
-        {sidebarItems.map((item) => {
-          const Icon = item.icon;
-          const isActive =
-            pathname === item.href || pathname.startsWith(item.href + '/');
-          return (
-            <Link
-              key={item.id}
-              href={item.href}
-              className={`${styles.sideNavItem} ${isActive ? styles.sideNavItemActive : ''}`}
-            >
-              <Icon size={22} strokeWidth={isActive ? 2.4 : 1.8} />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-      <BottomWidget collapsed={sideCollapsed} onToggle={toggleSideNav} />
     </>
   );
 }

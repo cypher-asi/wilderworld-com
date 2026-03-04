@@ -4,19 +4,8 @@
   position: relative;
 }
 
-.edgeLeft {
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: 320px;
-  background: linear-gradient(to right, #000 55%, transparent 100%);
-  z-index: 50;
-  pointer-events: none;
-}
-
 .grid {
-  columns: 7;
+  columns: 6;
   column-gap: 3px;
   padding: 3px;
 }
@@ -29,6 +18,8 @@
   background: #111;
   border-radius: 0;
   cursor: pointer;
+  display: block;
+  text-decoration: none;
 }
 
 .card::after {
@@ -65,21 +56,21 @@
 }
 
 @media (max-width: 1600px) {
-  .grid { columns: 6; }
-}
-
-@media (max-width: 1300px) {
   .grid { columns: 5; }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1300px) {
   .grid { columns: 4; }
 }
 
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   .grid { columns: 3; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 750px) {
   .grid { columns: 2; }
+}
+
+@media (max-width: 480px) {
+  .grid { columns: 1; }
 }

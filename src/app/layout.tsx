@@ -36,7 +36,7 @@ export default function RootLayout({
       <body>
         <ThemeWrapper>
           <Nav />
-          <main>{children}</main>
+          <main style={{ marginLeft: 'var(--sidebar-width)' }}>{children}</main>
         </ThemeWrapper>
       </body>
     </html>

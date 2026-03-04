@@ -71,17 +71,35 @@
   gap: 10px;
 }
 
-.topLeftLogoLink {
+.sidebar {
   position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 110;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--site-bg-to);
+  border-right: 1px solid var(--color-overlay-medium);
+  transition:
+    transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebarCollapsed {
+  transform: translateX(calc(-1 * var(--sidebar-width)));
+}
+
+.topLeftLogoLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 52px;
   height: 52px;
   text-decoration: none;
+  margin: 16px 0 0 16px;
+  flex-shrink: 0;
 }
 
 .topRightLogoLink {
@@ -107,26 +125,13 @@
    ============================================================================ */
 
 .sideNav {
-  position: fixed;
-  top: 50%;
-  left: 16px;
-  z-index: 100;
+  flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 2px;
-  width: auto;
-  opacity: 1;
-  transform: translateY(-50%);
-  pointer-events: auto;
-  transition:
-    opacity 250ms ease,
-    transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.sideNavCollapsed {
-  opacity: 0;
-  transform: translateY(-50%) translateX(-16px);
-  pointer-events: none;
+  width: 100%;
+  padding: 0 8px;
 }
 
 .sideNavItem {
