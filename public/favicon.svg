@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WW favicon">
-  <rect x="4" y="4" width="56" height="56" rx="8" fill="none" stroke="#9ca3af" stroke-width="3" />
-  <path
-    d="M14 20 L20 46 L26 30 L32 46 L38 20 M34 20 L40 46 L46 30 L52 46 L58 20"
-    fill="none"
-    stroke="#d1d5db"
-    stroke-width="3.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="none"><path fill="#FF6434" d="M51.373 3.814 41.93 19.83 31.998 3l-9.919 16.83-9.456-16.016L0 25.219 21.697 62l10.296-17.47L42.303 62 64 25.219 51.373 3.814Zm-29.676 50.31L4.65 25.22l7.974-13.53 17.052 28.906-7.978 13.53ZM59.355 25.22 42.303 54.13 34.316 40.6l17.056-28.91 7.983 13.53ZM31.998 36.66 24.4 23.77l7.597-12.889 7.605 12.89-7.605 12.89Z"/></svg>

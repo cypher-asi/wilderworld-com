@@ -32,9 +32,9 @@ export default function Home() {
     countdown: formatCountdown(remainingSeconds),
     itemsLeft: '44 items left',
     itemName: 'Stage 2 ECU Remap',
-    industry: 'WHEELS',
+    industry: 'VEHICLE PART',
     description: 'Optimized performance tune delivering sharper throttle response and stronger mid-range torque.',
-    price: '$44',
+    price: '$9',
   };
 
   return (

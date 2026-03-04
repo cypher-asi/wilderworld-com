@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   title: 'WILDER WORLD',
   description: 'WILDER WORLD',
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    icon: ['/favicon.ico', '/favicon.svg'],
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
   },
 };
 
