@@ -22,6 +22,27 @@
   border-color: var(--site-border-action-hover);
 }
 
+.slotEquipped {
+  border-color: var(--color-text-muted);
+}
+
+.equippedBadge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: #000;
+  background: var(--color-text-secondary);
+  line-height: 1;
+  z-index: 1;
+}
+
 .slotEmpty {
   background: #0a0a0a;
   cursor: default;
