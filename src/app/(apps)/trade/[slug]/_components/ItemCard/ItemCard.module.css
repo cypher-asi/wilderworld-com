@@ -1,0 +1,227 @@
+/* ── Card variant ── */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #111;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.card:hover {
+  background: #161616;
+}
+
+.thumbnail {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumbLabel {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.body {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tokenId {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.price {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.currency {
+  font-weight: 400;
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+}
+
+.lastSale {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+}
+
+.notListed {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.rarityStrip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+/* ── Row / table variant ── */
+
+.row {
+  display: grid;
+  grid-template-columns: 36px 1fr 80px 90px 100px 80px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  background: #111;
+  cursor: pointer;
+  transition: background 150ms ease;
+  border-bottom: 1px solid var(--color-overlay-light);
+}
+
+.row:hover {
+  background: #161616;
+}
+
+.rowThumb {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rowThumbLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.rowName {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowTokenId {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.rowRarity {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-clip: text;
+}
+
+.rowPrice {
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.rowStatus {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* ── Rarity colors ── */
+
+.rarityCommon {
+  background: var(--rarity-common);
+  color: var(--rarity-common);
+}
+
+.rarityUncommon {
+  background: var(--rarity-uncommon);
+  color: var(--rarity-uncommon);
+}
+
+.rarityRare {
+  background: var(--rarity-rare);
+  color: var(--rarity-rare);
+}
+
+.rarityEpic {
+  background: var(--rarity-epic);
+  color: var(--rarity-epic);
+}
+
+.rarityLegendary {
+  background: var(--rarity-legendary);
+  color: var(--rarity-legendary);
+}
+
+.rarityWild {
+  background: var(--rarity-wild);
+  color: var(--rarity-wild);
+}
+
+.rarityStrip.rarityCommon,
+.rarityStrip.rarityUncommon,
+.rarityStrip.rarityRare,
+.rarityStrip.rarityEpic,
+.rarityStrip.rarityLegendary,
+.rarityStrip.rarityWild {
+  color: transparent;
+}
+
+.rowRarity.rarityCommon,
+.rowRarity.rarityUncommon,
+.rowRarity.rarityRare,
+.rowRarity.rarityEpic,
+.rowRarity.rarityLegendary,
+.rowRarity.rarityWild {
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 32px 1fr 70px 80px;
+  }
+
+  .rowRarity,
+  .rowStatus {
+    display: none;
+  }
+
+  .rowThumb {
+    width: 32px;
+    height: 32px;
+  }
+}

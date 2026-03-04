@@ -79,21 +79,25 @@
 }
 
 .rarityCommon {
-  background: #6b7280;
+  background: var(--rarity-common);
 }
 
 .rarityUncommon {
-  background: #22c55e;
+  background: var(--rarity-uncommon);
 }
 
 .rarityRare {
-  background: #3b82f6;
+  background: var(--rarity-rare);
 }
 
 .rarityEpic {
-  background: #a855f7;
+  background: var(--rarity-epic);
 }
 
 .rarityLegendary {
-  background: #f59e0b;
+  background: var(--rarity-legendary);
+}
+
+.rarityWild {
+  background: var(--rarity-wild);
 }

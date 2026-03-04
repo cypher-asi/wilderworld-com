@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './FeaturedDropsBanner.module.css';
 
 interface FeaturedDrop {
+  slug: string;
   title: string;
   creator: string;
   floorPrice: string;
@@ -16,6 +18,7 @@ interface FeaturedDrop {
 
 const featuredDrops: FeaturedDrop[] = [
   {
+    slug: 'the-del-mundos',
     title: 'The Del Mundos',
     creator: 'RayD3lMundo',
     floorPrice: '0.0619 ETH',
@@ -25,6 +28,7 @@ const featuredDrops: FeaturedDrop[] = [
     bgColor: '#1a1a1a',
   },
   {
+    slug: 'wilder-wheels',
     title: 'Wilder Wheels',
     creator: 'WilderWorld',
     floorPrice: '0.12 ETH',
@@ -34,6 +38,7 @@ const featuredDrops: FeaturedDrop[] = [
     bgColor: '#1a1a1a',
   },
   {
+    slug: 'wilder-cribs',
     title: 'Wilder Cribs',
     creator: 'WilderWorld',
     floorPrice: '0.35 ETH',
@@ -65,17 +70,17 @@ export function FeaturedDropsBanner() {
     return () => clearInterval(timer);
   }, [activeIndex, goTo]);
 
-  const drop = featuredDrops[activeIndex];
-
   return (
     <section className={styles.banner} aria-label="Featured drops">
       <div className={styles.slideTrack}>
         {featuredDrops.map((d, i) => (
-          <div
+          <Link
             key={d.title}
+            href={`/trade/${d.slug}`}
             className={`${styles.slide} ${i === activeIndex ? styles.slideActive : ''}`}
             style={{ background: d.bgColor }}
             aria-hidden={i !== activeIndex}
+            tabIndex={i === activeIndex ? 0 : -1}
           >
             <div className={styles.slideContent}>
               <h2 className={styles.dropTitle}>{d.title}</h2>
@@ -101,7 +106,7 @@ export function FeaturedDropsBanner() {
                 </div>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
 

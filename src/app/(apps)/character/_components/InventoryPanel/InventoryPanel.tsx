@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { Rarity } from '../EquipmentSlot';
+import type { Rarity } from '@/app/_shared/ItemSelector';
 import styles from './InventoryPanel.module.css';
 
 export interface InventoryEntry {
@@ -36,6 +36,7 @@ const rarityStrip: Record<Rarity, string> = {
   rare: styles.stripRare,
   epic: styles.stripEpic,
   legendary: styles.stripLegendary,
+  wild: styles.stripWild,
 };
 
 export function InventoryPanel({

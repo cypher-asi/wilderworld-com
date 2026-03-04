@@ -1,4 +1,5 @@
-import type { InventoryItem, Rarity } from '../InventorySlot';
+import type { Rarity } from '@/app/_shared/ItemSelector';
+import type { InventoryItem } from '../../page';
 import styles from './ItemInspector.module.css';
 
 interface ItemInspectorProps {
@@ -11,6 +12,7 @@ const rarityClass: Record<Rarity, string> = {
   rare: styles.rarityRare,
   epic: styles.rarityEpic,
   legendary: styles.rarityLegendary,
+  wild: styles.rarityWild,
 };
 
 export function ItemInspector({ item }: ItemInspectorProps) {

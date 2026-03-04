@@ -1,7 +1,8 @@
 import { Lock } from 'lucide-react';
+import type { Rarity } from '@/app/_shared/ItemSelector';
 import styles from './EquipmentSlot.module.css';
 
-export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+export type { Rarity };
 
 export type SlotType =
   | 'head'
@@ -36,6 +37,7 @@ const rarityBorder: Record<Rarity, string> = {
   rare: styles.rarityRare,
   epic: styles.rarityEpic,
   legendary: styles.rarityLegendary,
+  wild: styles.rarityWild,
 };
 
 const SLOT_ICONS: Record<SlotType, string> = {

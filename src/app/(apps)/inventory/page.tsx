@@ -3,10 +3,16 @@
 import { useCallback, useState } from 'react';
 import { Swords, Car, PawPrint, Footprints, Home, Gem } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { InventorySlot } from './_components/InventorySlot';
-import type { InventoryItem } from './_components/InventorySlot';
+import { ItemSelector } from '@/app/_shared/ItemSelector';
+import type { SelectableItem } from '@/app/_shared/ItemSelector';
 import { ItemInspector } from './_components/ItemInspector';
 import styles from './page.module.css';
+
+export interface InventoryItem extends SelectableItem {
+  collection: string;
+  type: string;
+  stats: { label: string; value: string }[];
+}
 
 const GRID_SLOTS = 48;
 
@@ -324,20 +330,17 @@ export default function InventoryPage() {
             </button>
           ))}
         </div>
-        <div className={styles.grid}>
-          {filtered.map((item) => (
-            <InventorySlot
-              key={item.id}
-              item={item}
-              selected={item.id === selectedId}
-              equipped={equippedIds.has(item.id)}
-              onClick={() => setSelectedId(item.id === selectedId ? null : item.id)}
-            />
-          ))}
-          {Array.from({ length: emptySlots }, (_, i) => (
-            <InventorySlot key={`empty-${i}`} />
-          ))}
-        </div>
+        <ItemSelector
+          items={filtered}
+          selectedId={selectedId}
+          onSelect={(item) => setSelectedId(item.id === selectedId ? null : item.id)}
+          variant="slot"
+          emptySlots={emptySlots}
+          getItemClassName={(item) => (equippedIds.has(item.id) ? styles.equipped : '')}
+          renderOverlay={(item) =>
+            equippedIds.has(item.id) ? <span className={styles.equippedBadge}>E</span> : null
+          }
+        />
 
         <h2 className={styles.sectionTitle}>Backpack</h2>
         <div className={styles.backpackGrid}>

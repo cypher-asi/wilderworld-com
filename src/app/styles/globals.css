@@ -24,6 +24,14 @@
 
 :root {
   --sidebar-width: 240px;
+
+  /* Rarity palette */
+  --rarity-common: #FFFFFF;
+  --rarity-uncommon: #FFE600;
+  --rarity-rare: #7DD3FC;
+  --rarity-epic: #2EE8A5;
+  --rarity-legendary: #FF2ECB;
+  --rarity-wild: #FF5531;
 }
 
 *,

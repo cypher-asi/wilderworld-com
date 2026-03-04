@@ -1,6 +1,7 @@
+import type { Rarity } from '@/app/_shared/ItemSelector';
 import styles from './InventorySlot.module.css';
 
-export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+export type { Rarity };
 
 export interface InventoryItem {
   id: string;
@@ -25,6 +26,7 @@ const rarityClass: Record<Rarity, string> = {
   rare: styles.rarityRare,
   epic: styles.rarityEpic,
   legendary: styles.rarityLegendary,
+  wild: styles.rarityWild,
 };
 
 export function InventorySlot({ item, selected, equipped, onClick }: InventorySlotProps) {

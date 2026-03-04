@@ -1,8 +1,14 @@
+.cardLink {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 3px;
+  text-decoration: none;
+  color: inherit;
+}
+
 .card {
   display: flex;
   flex-direction: column;
-  break-inside: avoid;
-  margin-bottom: 3px;
   overflow: hidden;
   position: relative;
   background: #111;

@@ -1,0 +1,1 @@
+export { ItemGalleryModal } from './ItemGalleryModal';

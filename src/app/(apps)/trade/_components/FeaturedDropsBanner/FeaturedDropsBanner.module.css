@@ -22,6 +22,8 @@
   opacity: 0;
   transition: opacity 500ms ease;
   pointer-events: none;
+  text-decoration: none;
+  color: inherit;
 }
 
 .slideActive {
