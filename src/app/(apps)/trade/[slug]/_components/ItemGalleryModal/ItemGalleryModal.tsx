@@ -75,39 +75,16 @@ export function ItemGalleryModal({
 
   const modal = (
     <div className={styles.overlay} ref={overlayRef} onClick={handleOverlayClick}>
+      <button className={styles.navBtnSide} onClick={goPrev} disabled={!hasPrev} aria-label="Previous item">
+        <ArrowLeft size={18} />
+      </button>
+
       <div className={styles.modal} role="dialog" aria-label={item.name}>
-        {/* Top bar: nav arrows + thumbnail strip + close */}
-        <div className={styles.topBar}>
-          <button className={styles.navBtn} onClick={goPrev} disabled={!hasPrev} aria-label="Previous item">
-            <ArrowLeft size={14} />
-          </button>
-
-          <div className={styles.thumbStrip} ref={thumbStripRef}>
-            {items.map((it, i) => (
-              <div
-                key={it.id}
-                className={`${styles.thumbItem} ${i === selectedIndex ? styles.thumbItemActive : ''}`}
-                style={{ background: it.bgColor }}
-                onClick={() => onNavigate(i)}
-                role="button"
-                tabIndex={-1}
-              >
-                <span className={styles.thumbLetter}>{it.name[0]}</span>
-              </div>
-            ))}
-          </div>
-
-          <button className={styles.navBtn} onClick={goNext} disabled={!hasNext} aria-label="Next item">
-            <ArrowRight size={14} />
-          </button>
-
+        {/* Main content */}
+        <div className={styles.mainContent}>
           <button className={styles.closeBtn} onClick={onClose} aria-label="Close">
             <X size={14} />
           </button>
-        </div>
-
-        {/* Main content */}
-        <div className={styles.mainContent}>
           {/* Left: preview */}
           <div className={styles.previewPanel}>
             <div className={styles.previewInner} style={{ background: item.bgColor }}>
@@ -237,7 +214,29 @@ export function ItemGalleryModal({
             </div>
           </div>
         </div>
+
+        {/* Bottom bar: centered thumbnail strip */}
+        <div className={styles.bottomBar}>
+          <div className={styles.thumbStrip} ref={thumbStripRef}>
+            {items.map((it, i) => (
+              <div
+                key={it.id}
+                className={`${styles.thumbItem} ${i === selectedIndex ? styles.thumbItemActive : ''}`}
+                style={{ background: it.bgColor }}
+                onClick={() => onNavigate(i)}
+                role="button"
+                tabIndex={-1}
+              >
+                <span className={styles.thumbLetter}>{it.name[0]}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+
+      <button className={styles.navBtnSide} onClick={goNext} disabled={!hasNext} aria-label="Next item">
+        <ArrowRight size={18} />
+      </button>
     </div>
   );
 

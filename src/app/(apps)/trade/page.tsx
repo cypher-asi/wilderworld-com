@@ -1,5 +1,3 @@
-'use client';
-
 import { TrendingPanel } from './_components/TrendingPanel';
 import { FeaturedDropsBanner } from './_components/FeaturedDropsBanner';
 import { CollectionCard } from './_components/CollectionCard';

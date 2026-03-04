@@ -1,0 +1,188 @@
+/* ── Banner bone ── */
+
+.banner {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  min-height: 200px;
+  max-height: 320px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Section title bone ── */
+
+.sectionTitleBone {
+  width: 100px;
+  height: 0.72rem;
+}
+
+/* ── Collection card skeleton (mirrors CollectionCard.module.css) ── */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: #111;
+  break-inside: avoid;
+  margin-bottom: 3px;
+}
+
+.cardThumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.cardBody {
+  padding: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--site-bg-to);
+}
+
+.cardName {
+  width: 70%;
+  height: 0.82rem;
+}
+
+.cardCreator {
+  width: 40%;
+  height: 0.68rem;
+}
+
+.cardMeta {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.cardMetaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cardMetaLabel {
+  width: 28px;
+  height: 0.55rem;
+}
+
+.cardMetaValue {
+  width: 48px;
+  height: 0.72rem;
+}
+
+/* ── Trending panel skeleton (mirrors TrendingPanel.module.css) ── */
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--site-bg-to);
+  border-left: 1px solid var(--color-overlay-medium);
+  padding: 60px 0 0;
+  overflow: hidden;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 0;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.panelTabs {
+  width: 100px;
+  height: 28px;
+}
+
+.panelPeriod {
+  width: 80px;
+  height: 24px;
+}
+
+.panelLabels {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px 6px;
+  flex-shrink: 0;
+}
+
+.panelLabel {
+  width: 60px;
+  height: 0.58rem;
+}
+
+.panelList {
+  padding: 0 6px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.panelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+  gap: 8px;
+}
+
+.panelCollectionInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.panelAvatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.panelName {
+  height: 0.75rem;
+  flex: 1;
+}
+
+.panelPriceInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.panelPrice {
+  width: 50px;
+  height: 0.72rem;
+}
+
+.panelChange {
+  width: 30px;
+  height: 0.65rem;
+}
+
+@media (max-width: 1100px) {
+  .panel {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner {
+    aspect-ratio: 2 / 1;
+    min-height: 160px;
+  }
+}

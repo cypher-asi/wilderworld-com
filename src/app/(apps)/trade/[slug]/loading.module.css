@@ -1,0 +1,128 @@
+/* ── Back link bone ── */
+
+.backLinkBone {
+  width: 80px;
+  height: 0.68rem;
+}
+
+/* ── Title row bone (mirrors page.module.css .titleRow) ── */
+
+.titleBone {
+  width: 200px;
+  height: 1.25rem;
+}
+
+.creatorBone {
+  width: 100px;
+  height: 0.72rem;
+}
+
+/* ── Stat bones ── */
+
+.statLabelBone {
+  width: 50px;
+  height: 0.55rem;
+}
+
+.statValueBone {
+  width: 60px;
+  height: 0.78rem;
+}
+
+/* ── Filter bar skeleton (mirrors FilterBar.module.css) ── */
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+
+.filterFilters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filterGroup {
+  display: inline-flex;
+  gap: 1px;
+  background: var(--color-overlay-light);
+  padding: 1px;
+}
+
+.filterPill {
+  height: 26px;
+  background: transparent;
+}
+
+.filterRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.filterCount {
+  width: 60px;
+  height: 0.68rem;
+}
+
+.filterSort {
+  width: 130px;
+  height: 28px;
+}
+
+.filterViewToggle {
+  display: inline-flex;
+  gap: 1px;
+  background: var(--color-overlay-light);
+  padding: 1px;
+}
+
+.filterViewBtn {
+  width: 27px;
+  height: 27px;
+}
+
+/* ── Item grid skeleton (mirrors ItemSelector card variant) ── */
+
+.item {
+  display: flex;
+  flex-direction: column;
+  background: #111;
+  overflow: hidden;
+  position: relative;
+}
+
+.itemThumb {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.itemBody {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.itemName {
+  width: 75%;
+  height: 0.75rem;
+}
+
+.itemPrice {
+  width: 50%;
+  height: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .filterBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

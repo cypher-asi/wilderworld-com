@@ -140,16 +140,7 @@ export const collections: Collection[] = [
 
 const rarities: Rarity[] = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'wild'];
 
-const bgGradients = [
-  'linear-gradient(135deg, #1a2a3a 0%, #0d1520 50%, #1a3a4a 100%)',
-  'linear-gradient(135deg, #2d1a3d 0%, #140a1e 50%, #3d1a4a 100%)',
-  'linear-gradient(135deg, #3d2a08 0%, #1a1200 50%, #3d3010 100%)',
-  'linear-gradient(135deg, #1a1a3a 0%, #0d0d2d 50%, #20203d 100%)',
-  'linear-gradient(135deg, #3a1a1a 0%, #2d0d0d 50%, #4a2020 100%)',
-  'linear-gradient(135deg, #0a2a3a 0%, #051520 50%, #0a3a4a 100%)',
-  'linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 50%, #333 100%)',
-  'linear-gradient(135deg, #1a3a2a 0%, #0d2d1a 50%, #203d2a 100%)',
-];
+const ITEM_BG = '#1a1a1a';
 
 function seededRandom(seed: number) {
   let s = seed;
@@ -231,7 +222,7 @@ function generateItems(collectionSlug: string, collectionName: string, count: nu
       rarity,
       listed,
       lastSale: hadSale ? (basePrice * (0.8 + rand() * 0.4)).toFixed(4) : undefined,
-      bgColor: bgGradients[Math.floor(rand() * bgGradients.length)],
+      bgColor: ITEM_BG,
       traits: generateTraits(rand, totalItems),
       owner: generateOwner(rand),
       topOffer: hasOffer ? (basePrice * (0.7 + rand() * 0.25)).toFixed(4) : undefined,
@@ -267,4 +258,8 @@ export function getCollectionItems(slug: string): CollectionItem[] {
 
 export function getCollectionBySlug(slug: string): Collection | undefined {
   return collections.find((c) => c.slug === slug);
+}
+
+for (const col of collections) {
+  getCollectionItems(col.slug);
 }

@@ -1,0 +1,82 @@
+/* ── Section title bone ── */
+
+.sectionTitleBone {
+  width: 80px;
+  height: 0.72rem;
+}
+
+/* ── Filter pill bones (mirrors page.module.css .filterButton) ── */
+
+.filterPill {
+  border: 1px solid var(--color-overlay-medium);
+  padding: 5px 14px;
+  height: auto;
+}
+
+.filterPillBone {
+  height: 0.68rem;
+}
+
+/* ── Inventory grid (mirrors ItemSelector .gridSlot) ── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 4px;
+}
+
+.slot {
+  aspect-ratio: 1;
+  background: #111;
+  border: 1px solid var(--color-overlay-medium);
+}
+
+/* ── Backpack slot bones (mirrors page.module.css .backpackSlot) ── */
+
+.backpackSlotBone {
+  aspect-ratio: 1.4;
+  background: #0a0a0a;
+  border: 1px dashed var(--color-overlay-medium);
+}
+
+/* ── Inspector panel skeleton (mirrors ItemInspector.module.css) ── */
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--site-bg-to);
+  border-left: 1px solid var(--color-overlay-medium);
+  padding: 60px 0 0;
+  overflow: hidden;
+}
+
+.panelEmpty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panelEmptyBone {
+  width: 80px;
+  height: 0.78rem;
+}
+
+@media (max-width: 1100px) {
+  .panel {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 3px;
+  }
+}

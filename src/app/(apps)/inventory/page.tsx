@@ -50,7 +50,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Wheels',
     rarity: 'legendary',
     type: 'Vehicle',
-    bgColor: 'linear-gradient(135deg, #3d2a08 0%, #1a1200 50%, #3d3010 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Speed', value: '98' },
       { label: 'Handling', value: '85' },
@@ -63,7 +63,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Wheels',
     rarity: 'epic',
     type: 'Vehicle',
-    bgColor: 'linear-gradient(135deg, #2d1a3d 0%, #140a1e 50%, #3d1a4a 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Speed', value: '88' },
       { label: 'Handling', value: '91' },
@@ -76,7 +76,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Kicks',
     rarity: 'rare',
     type: 'Sneaker',
-    bgColor: 'linear-gradient(135deg, #1a2a3a 0%, #0d1520 50%, #1a3a4a 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Agility', value: '+12' },
       { label: 'Style', value: '74' },
@@ -88,7 +88,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Kicks',
     rarity: 'uncommon',
     type: 'Sneaker',
-    bgColor: 'linear-gradient(135deg, #1a3a2a 0%, #0d2d1a 50%, #203d2a 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Agility', value: '+8' },
       { label: 'Style', value: '56' },
@@ -100,7 +100,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Cribs',
     rarity: 'legendary',
     type: 'Property',
-    bgColor: 'linear-gradient(135deg, #3a2a10 0%, #201500 50%, #4a3a20 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Size', value: '2,400 sqft' },
       { label: 'District', value: 'Downtown' },
@@ -113,7 +113,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Cribs',
     rarity: 'rare',
     type: 'Property',
-    bgColor: 'linear-gradient(135deg, #2d1a1a 0%, #1a0d0d 50%, #3d2a20 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Size', value: '1,100 sqft' },
       { label: 'District', value: 'Shoreline' },
@@ -126,7 +126,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Beasts',
     rarity: 'epic',
     type: 'Creature',
-    bgColor: 'linear-gradient(135deg, #1a1a3a 0%, #0d0d2d 50%, #20203d 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Power', value: '82' },
       { label: 'Loyalty', value: '95' },
@@ -139,7 +139,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Beasts',
     rarity: 'rare',
     type: 'Creature',
-    bgColor: 'linear-gradient(135deg, #2a2a3a 0%, #1a1a2a 50%, #3a3040 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Power', value: '68' },
       { label: 'Loyalty', value: '72' },
@@ -152,7 +152,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Wheels',
     rarity: 'common',
     type: 'Vehicle',
-    bgColor: 'linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 50%, #333 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Speed', value: '62' },
       { label: 'Handling', value: '70' },
@@ -165,7 +165,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Kicks',
     rarity: 'epic',
     type: 'Sneaker',
-    bgColor: 'linear-gradient(135deg, #3a1a1a 0%, #2d0d0d 50%, #4a2020 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Agility', value: '+15' },
       { label: 'Style', value: '88' },
@@ -177,7 +177,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Arms',
     rarity: 'legendary',
     type: 'Weapon',
-    bgColor: 'linear-gradient(135deg, #0a2a3a 0%, #051520 50%, #0a3a4a 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Damage', value: '145' },
       { label: 'Range', value: 'Melee' },
@@ -190,7 +190,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Arms',
     rarity: 'rare',
     type: 'Weapon',
-    bgColor: 'linear-gradient(135deg, #1a2a1a 0%, #0d200d 50%, #2a3a2a 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Damage', value: '78' },
       { label: 'Range', value: 'Long' },
@@ -203,7 +203,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Cribs',
     rarity: 'uncommon',
     type: 'Property',
-    bgColor: 'linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 50%, #3a3030 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Size', value: '680 sqft' },
       { label: 'District', value: 'Midtown' },
@@ -216,7 +216,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Beasts',
     rarity: 'common',
     type: 'Creature',
-    bgColor: 'linear-gradient(135deg, #3a2a1a 0%, #2d1a0d 50%, #4a3020 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Power', value: '42' },
       { label: 'Loyalty', value: '88' },
@@ -229,7 +229,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Kicks',
     rarity: 'common',
     type: 'Sneaker',
-    bgColor: 'linear-gradient(135deg, #222 0%, #1a1a1a 50%, #2a2a2a 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Agility', value: '+4' },
       { label: 'Style', value: '38' },
@@ -241,7 +241,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Arms',
     rarity: 'uncommon',
     type: 'Weapon',
-    bgColor: 'linear-gradient(135deg, #2a2a3a 0%, #1a1a2a 50%, #30303a 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Damage', value: '52' },
       { label: 'Range', value: 'Short' },
@@ -254,7 +254,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Wheels',
     rarity: 'uncommon',
     type: 'Vehicle',
-    bgColor: 'linear-gradient(135deg, #1a2a2a 0%, #0d1a1a 50%, #2a3a3a 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Speed', value: '74' },
       { label: 'Handling', value: '66' },
@@ -267,7 +267,7 @@ const items: InventoryItem[] = [
     collection: 'Wilder Beasts',
     rarity: 'legendary',
     type: 'Creature',
-    bgColor: 'linear-gradient(135deg, #0a0a2a 0%, #050520 50%, #1a1a3a 100%)',
+    bgColor: '#1a1a1a',
     stats: [
       { label: 'Power', value: '99' },
       { label: 'Loyalty', value: '60' },
