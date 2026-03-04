@@ -82,7 +82,7 @@ export function Nav() {
         <BottomWidget collapsed={sideCollapsed} />
       </aside>
       <button
-        className={styles.collapseToggle}
+        className={`${styles.collapseToggle} ${sideCollapsed ? styles.collapseToggleAlone : ''}`}
         onClick={toggleSideNav}
         aria-label={sideCollapsed ? 'Expand side menu' : 'Collapse side menu'}
       >

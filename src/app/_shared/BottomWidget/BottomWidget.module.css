@@ -11,6 +11,7 @@
   align-items: center;
   gap: 0;
   height: 32px;
+  margin-left: 31px;
 }
 
 .loginBtn {
@@ -76,6 +77,10 @@
   max-width: 32px;
   opacity: 1;
   overflow: hidden;
+}
+
+.iconBtn:first-child {
+  border-left-color: var(--color-overlay-medium);
 }
 
 .iconBtn:hover {
