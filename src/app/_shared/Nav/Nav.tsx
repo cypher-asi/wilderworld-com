@@ -70,7 +70,7 @@ export function Nav() {
               LOGIN
             </Link>
             <Link href="/game" className={styles.devButton}>
-              BOOTLOADER
+              PLAY
             </Link>
           </div>
         }
