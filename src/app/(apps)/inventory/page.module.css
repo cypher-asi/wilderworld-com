@@ -59,6 +59,108 @@
   gap: 4px;
 }
 
+.backpackGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 4px;
+}
+
+.backpackSlot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  aspect-ratio: 1.4;
+  background: #0a0a0a;
+  border: 1px dashed var(--color-overlay-medium);
+  cursor: default;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.backpackSlot:hover {
+  background: #111;
+}
+
+.backpackReady {
+  border-color: var(--color-text-muted);
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.backpackReady:hover {
+  background: var(--color-overlay-light);
+  border-color: var(--color-text-secondary);
+}
+
+.backpackFilled {
+  border-style: solid;
+  border-color: var(--color-text-muted);
+  background: #111;
+  cursor: pointer;
+}
+
+.backpackFilled:hover {
+  background: var(--color-overlay-light);
+}
+
+.backpackIcon {
+  color: var(--color-text-muted);
+  opacity: 0.4;
+}
+
+.backpackLabel {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  opacity: 0.5;
+}
+
+.backpackItemLetter {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+
+.backpackItemName {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90%;
+}
+
+.backpackUnequip {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.backpackFilled:hover .backpackUnequip {
+  opacity: 1;
+}
+
+.backpackEquipHint {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
 @media (max-width: 1100px) {
   .content {
     margin-right: 0;
@@ -73,5 +175,9 @@
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
     gap: 3px;
+  }
+
+  .backpackGrid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   }
 }

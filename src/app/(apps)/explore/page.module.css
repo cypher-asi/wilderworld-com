@@ -39,6 +39,7 @@
   height: auto;
   display: block;
   border-radius: 0;
+  background: #111;
 }
 
 .sentinel {

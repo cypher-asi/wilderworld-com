@@ -1,0 +1,248 @@
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--site-bg-to);
+  border-left: 1px solid var(--color-overlay-medium);
+  padding: 56px 0 0;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-overlay-medium);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.tab {
+  border: 1px solid var(--color-overlay-medium);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.tab:hover {
+  color: var(--color-text-secondary);
+  border-color: var(--color-text-muted);
+}
+
+.tabActive {
+  background: var(--color-overlay-medium);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-muted);
+}
+
+.capacity {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+}
+
+.grid {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  align-content: start;
+}
+
+.grid::-webkit-scrollbar {
+  display: none;
+}
+
+.slot {
+  position: relative;
+  aspect-ratio: 1;
+  background: #111;
+  border: 1px solid var(--color-overlay-medium);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.slot:hover {
+  background: var(--color-overlay-light);
+  border-color: var(--site-border-action);
+}
+
+.slotSelected {
+  border-color: var(--color-accent) !important;
+}
+
+.slotEmpty {
+  background: #0a0a0a;
+  cursor: default;
+}
+
+.slotEmpty:hover {
+  background: #0a0a0a;
+  border-color: var(--color-overlay-medium);
+}
+
+.slotIcon {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.slotEnhance {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 0.52rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.slotStrip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.stripCommon {
+  background: #6b7280;
+}
+
+.stripUncommon {
+  background: #22c55e;
+}
+
+.stripRare {
+  background: #3b82f6;
+}
+
+.stripEpic {
+  background: #a855f7;
+}
+
+.stripLegendary {
+  background: #f59e0b;
+}
+
+.footer {
+  border-top: 1px solid var(--color-overlay-medium);
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sortRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  color: var(--color-text-muted);
+}
+
+.recoveryLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sortLabel {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.actionBtn,
+.actionBtnPrimary {
+  --corner-len: 8px;
+  --corner-color: var(--color-text-secondary);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 200ms ease;
+  background:
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat top left / var(--corner-len) 1px,
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat top left / 1px var(--corner-len),
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat top right / var(--corner-len) 1px,
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat top right / 1px var(--corner-len),
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom left / var(--corner-len) 1px,
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom left / 1px var(--corner-len),
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom right / var(--corner-len) 1px,
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom right / 1px var(--corner-len),
+    rgba(0, 0, 0, 0.45);
+}
+
+.actionBtn:hover {
+  --corner-color: var(--color-inverse-muted);
+}
+
+.actionBtnPrimary {
+  --corner-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.actionBtnPrimary:hover {
+  background:
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat top left / var(--corner-len) 1px,
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat top left / 1px var(--corner-len),
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat top right / var(--corner-len) 1px,
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat top right / 1px var(--corner-len),
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom left / var(--corner-len) 1px,
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom left / 1px var(--corner-len),
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom right / var(--corner-len) 1px,
+    linear-gradient(var(--corner-color), var(--corner-color)) no-repeat bottom right / 1px var(--corner-len),
+    rgba(1, 244, 203, 0.08);
+}
+
+@media (max-width: 1100px) {
+  .panel {
+    display: none;
+  }
+}

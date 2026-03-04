@@ -35,17 +35,9 @@ function generateItems(startId: number, count: number): GridItem[] {
 }
 
 export default function ExplorePage() {
-  const [items, setItems] = useState<GridItem[]>([]);
-  const [mounted, setMounted] = useState(false);
+  const [items, setItems] = useState<GridItem[]>(() => generateItems(0, BATCH_SIZE));
   const sentinelRef = useRef<HTMLDivElement>(null);
-  const nextIdRef = useRef(0);
-
-  useEffect(() => {
-    const initial = generateItems(0, BATCH_SIZE);
-    nextIdRef.current = BATCH_SIZE;
-    setItems(initial);
-    setMounted(true);
-  }, []);
+  const nextIdRef = useRef(BATCH_SIZE);
 
   const loadMore = useCallback(() => {
     const newItems = generateItems(nextIdRef.current, BATCH_SIZE);
@@ -55,7 +47,7 @@ export default function ExplorePage() {
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
-    if (!sentinel || !mounted) return;
+    if (!sentinel) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -68,13 +60,10 @@ export default function ExplorePage() {
 
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [loadMore, mounted]);
-
-  if (!mounted) return null;
+  }, [loadMore]);
 
   return (
     <div className={styles.page}>
-      <div className={styles.edgeLeft} />
       <div className={styles.grid}>
         {items.map((item) => (
           <Link key={item.id} href={`/post/${item.seed}`} className={styles.card}>
